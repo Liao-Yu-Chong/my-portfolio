@@ -5,6 +5,7 @@ import { contact } from '@/lib/site-data';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ButtonLink, externalAttrs, useEmailLinks } from '@/components/ui/Cta';
 import { RevealObserver } from '@/components/ui/Reveal';
+import { MailIcon } from '@/components/ui/Icons';
 
 /** --i for the reveal's stagger. */
 const at = (i: number) => ({ '--i': i }) as CSSProperties;
@@ -38,6 +39,7 @@ export function Contact() {
             </p>
             <div data-reveal style={at(2)}>
               <ButtonLink href={composeUrl} primary external>
+                <MailIcon />
                 寄信給我
               </ButtonLink>
             </div>
