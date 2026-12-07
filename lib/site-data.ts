@@ -149,12 +149,12 @@ export const projects: Project[] = [
     context: 'Personal',
     year: '2026',
     description:
-      '整理 2026 賽季 F1 的車隊、車手、賽道與積分榜的小網站。不靠框架，純 JavaScript 搭配 SCSS；點選車隊整頁換成該隊塗裝色，同隊兩位車手左右對照。',
+      '整理 2026 賽季 F1 的車隊、車手、賽道與積分榜的小網站，做成賽事手冊的樣子：起跑燈開場、計時塔式的積分榜。不靠框架，純 JavaScript 搭配 SCSS；點選車隊整頁換成該隊塗裝色。',
     captures: [
-      { src: '/work/f1-teams.webp', width: 1400, height: 1148, caption: '車隊頁：點任一張卡，整頁色調換成該隊塗裝。' },
-      { src: '/work/f1-drivers.webp', width: 1400, height: 1148, caption: '車手頁：同隊兩位車手左右對照。' },
-      { src: '/work/f1-circuits.webp', width: 1400, height: 1148, caption: '賽曆：每站附賽道圖，已跑完的分站自動變暗。' },
-      { src: '/work/f1-standings.webp', width: 1400, height: 1148, caption: '積分榜：車手與車隊並列，長條用車隊色標出積分差距。' },
+      { src: '/work/f1-teams.webp', width: 1400, height: 1148, caption: '車隊頁：起跑燈開場，點任一隊，整頁換成該隊塗裝色。' },
+      { src: '/work/f1-drivers.webp', width: 1400, height: 1148, caption: '車手頁：同隊兩位車手並排，車號、國籍、冠軍數一眼對照。' },
+      { src: '/work/f1-circuits.webp', width: 1400, height: 1148, caption: '賽曆：每站附原色賽道圖，衝刺賽另外標出。' },
+      { src: '/work/f1-standings.webp', width: 1400, height: 1148, caption: '積分榜做成計時塔：列出與領先者的分差，長條用車隊色。' },
     ],
     live: 'https://liao-yu-chong.github.io/F1/',
     github: 'https://github.com/Liao-Yu-Chong/F1',
