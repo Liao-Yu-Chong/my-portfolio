@@ -39,7 +39,8 @@ export function externalAttrs(href: string, external?: boolean) {
 type ButtonLinkProps = {
   href: string;
   children: ReactNode;
-  /** The page's one orange fill. Everything else is a printed outline. */
+  /** The screen's one orange fill (hero and contact, never on screen
+   *  together). Everything else is a printed outline. */
   primary?: boolean;
   small?: boolean;
   external?: boolean;

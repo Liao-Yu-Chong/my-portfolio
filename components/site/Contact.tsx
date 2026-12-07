@@ -37,7 +37,7 @@ export function Contact() {
               如果你正在找一位重視介面細節與程式架構的前端工程師，寫封信給我吧：職缺、專案合作，或只是想聊聊前端都可以。
             </p>
             <div data-reveal style={at(2)}>
-              <ButtonLink href={composeUrl} external>
+              <ButtonLink href={composeUrl} primary external>
                 寄信給我
               </ButtonLink>
             </div>

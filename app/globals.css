@@ -118,7 +118,7 @@ h3 {
 /* ------------------------------------------------------------------ */
 
 /* Printed controls: a 1px ink border, a second rule inset 2px, crop marks
-   that open slightly on hover. The primary is the one orange fill. */
+   that open slightly on hover. The primary is the one orange fill on screen. */
 .btn {
   position: relative;
   display: inline-flex;
