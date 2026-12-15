@@ -35,18 +35,63 @@ export const profile = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Intro                                                               */
+/* Route（關於：職涯路線）                                              */
 /* ------------------------------------------------------------------ */
 
-export const intro = {
-  /** 每個 highlight 會在段落裡被標亮 */
-  paragraphs: [
-    '目前在 珊琳有限公司 擔任前端工程師，用 Next.js 與 ShadCn UI 重構企業內部 ERP，把長年堆疊的表單與流程，收斂成可重用的元件與一致的介面規範。',
-    '三段前端歷練，從 Angular / RxJs / NgRx 的企業級生態一路走到 React 與 Next.js。我關注的始終是同一件事：用清晰的架構，做出讓人信任的介面。',
-    '在職中，同時對新機會與小型接案保持開放。想聊聊就寫信給我，或直接約個時間。',
-  ],
-  highlights: ['珊琳有限公司', 'Next.js', 'Angular', 'RxJs', 'NgRx', 'React', '在職中'],
-} as const;
+export type RouteStop = {
+  /** 站牌上的完整時間 */
+  when: string;
+  /** 底部進度列用的短標籤，手機上只顯示這個 */
+  short: string;
+  /** 站名：公司，或最後一站的「下一站」 */
+  where: string;
+  /** 站名下的一行：在那裡做的系統 */
+  line: string;
+  text: string;
+  tags?: string[];
+};
+
+/**
+ * 「關於」區是一條往前開的路：往下捲，每一站從遠處靠近。
+ * 照時間排；最後一站是現在的狀態。加一站、改文案都只要動這裡。
+ */
+export const route = {
+  title: 'The road so far',
+  lead: '三段前端歷練，從 Angular / RxJs / NgRx 的企業級生態一路走到 React 與 Next.js。我關注的始終是同一件事：用清晰的架構，做出讓人信任的介面。',
+  stops: [
+    {
+      when: '2022 – 2023',
+      short: '2022',
+      where: '哈瑪星科技',
+      line: 'ERP／BPM 簽核流程系統',
+      text: '前端職涯的起點。用 Angular 與 PrimeNG 做 ERP 與 BPM 簽核流程，在 RxJs 與 NgRx 裡學會狀態管理，打下模組化開發與版本控制的基礎。',
+      tags: ['Angular', 'RxJs', 'NgRx', 'PrimeNG'],
+    },
+    {
+      when: '2024',
+      short: '2024',
+      where: '席恩資訊',
+      line: 'AI 產文與客服機器人',
+      text: '用 Angular 串接後端 API，做出即時互動的對話介面與管理後台，處理串流回應與長列表效能。',
+      tags: ['Angular', 'TypeScript', 'RxJs'],
+    },
+    {
+      when: '2025 至今',
+      short: '2025',
+      where: '珊琳有限公司',
+      line: '企業 ERP 重構',
+      text: '從 Angular 走到 React 生態：用 Next.js 與 ShadCn UI 重構企業內部 ERP，把長年堆疊的表單與流程，收斂成可重用的元件與一致的介面規範。',
+      tags: ['Next.js', 'React', 'TypeScript', 'ShadCn UI'],
+    },
+    {
+      when: '接下來',
+      short: '下一站',
+      where: '下一站',
+      line: '開放新機會，可談接案',
+      text: '在職中，同時對新機會與小型接案保持開放。人在高雄，也可以遠端。想聊聊就寫信給我，或直接約個時間。',
+    },
+  ] satisfies RouteStop[],
+};
 
 /* ------------------------------------------------------------------ */
 /* Skills                                                              */
@@ -129,12 +174,18 @@ export type Project = {
   /** 公司／個人專案的來源標註 */
   context: string;
   year: string;
+  /** 卡片上的一句話：它是什麼、幫誰做了什麼。比 description 短得多。 */
+  summary: string;
+  /** 點開卡片後的完整說明 */
   description: string;
   /**
-   * 真實畫面截圖（public/ 底下的路徑），有的話這個專案會在「作品」區
-   * 展開成案例，截圖跟著捲動一張張播放。內部系統沒有截圖就留空。
+   * 真實畫面截圖（public/ 底下的路徑）。第一張當卡片封面，點開後可以一張張切換。
+   * label 是縮圖下的兩三個字，caption 是大圖下的完整說明。
+   * 內部系統沒有截圖就留空，改用 schematic 畫一張示意圖。
    */
-  captures?: { src: string; width: number; height: number; caption: string }[];
+  captures?: { src: string; width: number; height: number; label: string; caption: string }[];
+  /** 沒有截圖時的示意圖：erp 表單與表格、chat 對話介面、flow 簽核流程 */
+  schematic?: 'erp' | 'chat' | 'flow';
   live?: string;
   github?: string;
   /** 內部系統不能公開時，用這個說明為什麼沒有連結 */
@@ -148,13 +199,14 @@ export const projects: Project[] = [
     kind: '個人專案，F1 資料小站',
     context: 'Personal',
     year: '2026',
+    summary: '把 2026 賽季的車隊、車手、賽道與積分榜，做成一本賽事手冊。',
     description:
       '整理 2026 賽季 F1 的車隊、車手、賽道與積分榜的小網站，做成賽事手冊的樣子：起跑燈開場、計時塔式的積分榜。不靠框架，純 JavaScript 搭配 SCSS；點選車隊整頁換成該隊塗裝色。',
     captures: [
-      { src: '/work/f1-teams.webp', width: 1400, height: 1148, caption: '車隊頁：起跑燈開場，點任一隊，整頁換成該隊塗裝色。' },
-      { src: '/work/f1-drivers.webp', width: 1400, height: 1148, caption: '車手頁：同隊兩位車手並排，車號、國籍、冠軍數一眼對照。' },
-      { src: '/work/f1-circuits.webp', width: 1400, height: 1148, caption: '賽曆：每站附原色賽道圖，衝刺賽另外標出。' },
-      { src: '/work/f1-standings.webp', width: 1400, height: 1148, caption: '積分榜做成計時塔：列出與領先者的分差，長條用車隊色。' },
+      { src: '/work/f1-teams.webp', width: 1400, height: 1148, label: '車隊', caption: '車隊頁：起跑燈開場，點任一隊，整頁換成該隊塗裝色。' },
+      { src: '/work/f1-drivers.webp', width: 1400, height: 1148, label: '車手', caption: '車手頁：同隊兩位車手並排，車號、國籍、冠軍數一眼對照。' },
+      { src: '/work/f1-circuits.webp', width: 1400, height: 1148, label: '賽曆', caption: '賽曆：每站附原色賽道圖，衝刺賽另外標出。' },
+      { src: '/work/f1-standings.webp', width: 1400, height: 1148, label: '積分榜', caption: '積分榜做成計時塔：列出與領先者的分差，長條用車隊色。' },
     ],
     live: 'https://liao-yu-chong.github.io/F1/',
     github: 'https://github.com/Liao-Yu-Chong/F1',
@@ -165,8 +217,10 @@ export const projects: Project[] = [
     kind: '商業專案，內部系統',
     context: '珊琳有限公司，誠諾 ERP',
     year: '2025 至今',
+    summary: '把長年堆疊的表單與流程，收斂成可重用的元件與一致的介面規範。',
     description:
       '以 Next.js 與 ShadCn UI 重構企業內部 ERP。把重複的表單、表格與流程抽成可重用元件，建立一致的介面規範，讓後續開發不用再從零刻畫面。開發團隊自誠諾開發部門獨立為珊琳後，專案延續進行。',
+    schematic: 'erp',
     privateNote: '內部系統，不公開原始碼',
     tags: ['Next.js', 'React', 'TypeScript', 'ShadCn UI', 'Tailwind CSS'],
   },
@@ -175,8 +229,10 @@ export const projects: Project[] = [
     kind: '商業專案，產品前端',
     context: '席恩資訊',
     year: '2024',
+    summary: '即時互動的對話介面與管理後台，處理串流回應與長列表效能。',
     description:
       '參與 AI 產文與客服機器人產品的前端開發。以 Angular 串接後端 API，打造即時互動的對話介面與管理後台，處理串流回應與長列表效能。',
+    schematic: 'chat',
     privateNote: '商業產品，不公開原始碼',
     tags: ['Angular', 'TypeScript', 'RxJs', 'SCSS', 'RESTful API'],
   },
@@ -185,8 +241,10 @@ export const projects: Project[] = [
     kind: '商業專案，流程引擎',
     context: '哈瑪星科技',
     year: '2022 到 2023',
+    summary: 'ERP 與 BPM 簽核流程系統，前端職涯的起點。',
     description:
       '前端職涯的起點。以 Angular 搭配 PrimeNG 開發 ERP 與 BPM 簽核流程系統，深入 RxJs 與 NgRx 狀態管理，奠定模組化開發與版本控制的實務基礎。',
+    schematic: 'flow',
     privateNote: '內部系統，不公開原始碼',
     tags: ['Angular', 'RxJs', 'NgRx', 'PrimeNG', 'BPM', 'BitBucket'],
   },

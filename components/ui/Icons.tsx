@@ -53,3 +53,27 @@ export function GitHubIcon({ className = 'h-5 w-5' }: IconProps) {
     </svg>
   );
 }
+
+/** The small controls' marks: arrows and a close cross, drawn at 1.5. */
+function Mark({ d, className = 'h-5 w-5' }: IconProps & { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+
+export const ArrowLeftIcon = (p: IconProps) => <Mark {...p} d="M19 12H5m6-6-6 6 6 6" />;
+export const ArrowRightIcon = (p: IconProps) => <Mark {...p} d="M5 12h14m-6-6 6 6-6 6" />;
+export const ArrowUpRightIcon = (p: IconProps) => <Mark {...p} d="M7 17 17 7M8 7h9v9" />;
+export const CloseIcon = (p: IconProps) => <Mark {...p} d="M6 6l12 12M18 6 6 18" />;

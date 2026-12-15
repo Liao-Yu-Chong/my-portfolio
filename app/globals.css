@@ -1,7 +1,7 @@
 /* Hallmark · shape: Feature Stack · genre: editorial · theme: Studio (deal 1/3, seed frontend-engineer-personal-portfolio-a943·13f41cb4·2026-11-12·r0) · redesign: full · draw: f9a281
  * hero: Banner · nav: masthead · footer: letter close · imagery: the product · signature: the headline under construction, its guides measured from the live font
  * axes: light/roman-serif/warm · posture: restrained · modes: light+dark · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, three of seven sections are type-and-rules; the work case carries four real captures to balance them */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, three of seven sections are type-and-rules; the road's ground and the work reel's captures and schematics balance them */
 /* Hallmark · answered F-accent · the accent is the owner's ember #ff5f1f, kept from the previous design, in place of Studio's cadmium */
 @import 'tailwindcss';
 @import './tokens.css';
@@ -638,91 +638,7 @@ main:focus {
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
-/* ------------------------------------------------------------------ */
-/* Right now                                                           */
-/* ------------------------------------------------------------------ */
-
-.now__text {
-  grid-column: 1 / span 7;
-  display: grid;
-  gap: var(--space-lg);
-  color: var(--color-ink-2);
-}
-
-.now__text .lead {
-  color: var(--color-ink);
-}
-
-.now__text strong {
-  font-weight: 500;
-  color: var(--color-ink);
-}
-
-.facts {
-  grid-column: 9 / -1;
-  margin: 0;
-}
-
-.facts > div {
-  display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  gap: var(--space-md);
-  padding-block: var(--space-md);
-}
-
-.facts dt {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-muted);
-}
-
-.facts dd {
-  margin: 0;
-  color: var(--color-ink);
-}
-
-@media (width < 60rem) {
-  .now__text,
-  .facts {
-    grid-column: 1 / -1;
-  }
-
-  .facts {
-    margin-top: var(--space-xl);
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Work: the case as a sticky diptych                                  */
-/* ------------------------------------------------------------------ */
-
-.case {
-  align-items: start;
-}
-
-.case__pane {
-  grid-column: 1 / span 5;
-  position: sticky;
-  top: calc(var(--bar-h) + var(--space-xl));
-  display: grid;
-  gap: var(--space-lg);
-}
-
-.case__pane h3 {
-  font-size: var(--text-section);
-  line-height: 1;
-}
-
-.case__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2xs) var(--space-md);
-}
-
-.case__desc {
-  color: var(--color-ink-2);
-}
-
+/* A row of tags: what a stop or a project was built with. */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -740,195 +656,926 @@ main:focus {
   color: var(--color-ink-2);
 }
 
-/* Which capture is in view: a list of the captures, the current one under
-   an orange rule that draws as it arrives. */
-.case__steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+/* ------------------------------------------------------------------ */
+/* About: the road so far                                              */
+/* ------------------------------------------------------------------ */
 
-.case__steps li {
-  position: relative;
-  padding-block: var(--space-xs);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  transition: color var(--dur-short) var(--ease-out);
-}
-
-.case__steps li::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.case__steps li.is-current {
-  color: var(--color-ink);
-}
-
-.case__steps li.is-current::after {
-  transform: scaleX(1);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .case__steps li::after {
-    transition: transform var(--dur-long) var(--ease-out);
-  }
-}
-
-.case__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
-
-/* The links come forward once the last capture is reached; dimmed, never
-   hidden, so they stay in the tab order. */
-.js .case__actions:not(.is-shown) {
-  opacity: 0.4;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .case__actions {
-    transition: opacity var(--dur-long) var(--ease-out);
-  }
-}
-
-.case__shots {
-  grid-column: 7 / -1;
+/* The stops as they read without the drive (reduced motion, a short
+   screen, or no scroll-driven animations): a row of sheets, in order. */
+.route__stops {
   display: grid;
-  gap: var(--space-3xl);
-  margin: 0;
-  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-2xl);
+  margin-block: 0;
   list-style: none;
 }
 
-.sheet {
-  margin: 0;
-}
-
-.sheet__frame {
+.route__sheet {
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  height: 100%;
+  padding: var(--space-lg);
   border-radius: var(--radius-card);
+  background: var(--color-paper-hi);
   box-shadow: var(--shadow-sheet);
-  background: var(--color-paper-2);
   --l: 12px;
   --o: 12px;
 }
 
-.sheet__frame img {
+.route__when {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.route__sheet h3 {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+}
+
+.route__line {
+  font-weight: 500;
+}
+
+.route__text {
+  color: var(--color-ink-2);
+}
+
+.route__sheet .tags {
+  margin-top: var(--space-xs);
+}
+
+/* The drive's own parts. */
+.route__waypoint,
+.route__ground,
+.route__rail {
+  display: none;
+}
+
+/* How far down the road the reader is: 0 at the first stop, 1 at the
+   second, and so on. Registered, so the drive can animate it. */
+@property --route-t {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes route-drive {
+  to {
+    --route-t: calc(var(--n) - 1);
+  }
+}
+
+/* The drive. The section is as tall as the trip; its stage sticks under the
+   bar while a scroll-driven animation takes --route-t from the first stop to
+   the last, and everything on stage is placed from that one number. The
+   easing (Intro.tsx) holds still at each stop for a while, then drives on. */
+@media (prefers-reduced-motion: no-preference) and (height >= 32rem) {
+  @supports ((animation-timeline: view()) and (animation-range: entry) and (scale: mod(3, 2))) {
+    .route {
+      --stage-top: calc(var(--bar-h) + 2px);
+      --stage-h: calc(100svh - var(--stage-top));
+      /* The camera: its perspective (in px), the horizon's height on stage,
+         and how far below the eye the ground lies. */
+      --persp: 1000;
+      --horizon: 34%;
+      --eye: calc(var(--stage-h) / 2);
+      /* The road between two stops is --depth px long; each stop stands
+         --sway off its middle, left and right in turn. */
+      --depth: 900;
+      --sway: clamp(0px, 20vw - 5rem, 15rem);
+      position: relative;
+      height: calc(var(--stage-h) + (var(--n) * var(--hold) + (var(--n) - 1) * var(--drive)) * 1svh);
+      view-timeline: --route block;
+      view-timeline-inset: var(--stage-top) 0px;
+    }
+
+    /* The rail's targets, each where the scroll holds its stop in front
+       (allowing for scroll-padding-top, which lands it under the bar). */
+    .route__waypoint {
+      display: block;
+      position: absolute;
+      inset-inline: 0;
+      top: calc(var(--space-3xl) - var(--stage-top) + (var(--i) * (var(--hold) + var(--drive)) + var(--hold) / 2) * 1svh);
+    }
+
+    .route__stage {
+      position: sticky;
+      top: var(--stage-top);
+      height: var(--stage-h);
+      overflow: clip;
+      animation: route-drive auto linear both;
+      animation-timeline: --route;
+      animation-range: contain 0% contain 100%;
+      animation-timing-function: var(--route-ease);
+    }
+
+    /* The ground: rows of dots across the road, a --tile apart, the nearest
+       below the stage's edge. Each row is projected by hand (moved down and
+       scaled by its depth), so they stay small, flat layers. */
+    .route__ground {
+      display: block;
+      position: absolute;
+      inset: 0;
+      --tile: 160;
+      --near: 480;
+      --field: 2400px;
+      --road: 22rem;
+    }
+
+    /* The road's edges: hairlines from the vanishing point at the slope the
+       rows' dots fall on, fading out where the rows do. */
+    .route__ground::before,
+    .route__ground::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: var(--horizon);
+      width: 1px;
+      height: 200vmax;
+      transform-origin: 50% 0;
+      background: linear-gradient(transparent 9rem, var(--color-rule) 15rem);
+    }
+
+    .route__ground::before {
+      rotate: atan2(var(--road), var(--eye));
+    }
+
+    .route__ground::after {
+      rotate: calc(-1 * atan2(var(--road), var(--eye)));
+    }
+
+    .route__row {
+      /* This row's place, counted from the nearest: a tile further per row,
+         the whole set sliding up to a tile closer as the road goes by, then
+         starting over (seamless, as the rows are alike). */
+      --pos: calc(var(--k) - mod(var(--route-t) * var(--depth), var(--tile)) / var(--tile));
+      --z: calc(var(--near) - var(--pos) * var(--tile));
+      --s: calc(var(--persp) / (var(--persp) - var(--z)));
+      position: absolute;
+      left: 50%;
+      top: var(--horizon);
+      width: var(--field);
+      height: 4px;
+      margin: -2px 0 0 calc(var(--field) / -2);
+      background: radial-gradient(circle, var(--color-dot) 1.25px, transparent 1.75px) 50% 50% / 32px 4px repeat-x;
+      transform: translateY(calc(var(--eye) * var(--s))) scale(var(--s));
+      opacity: clamp(0, (var(--rows) - 1 - var(--pos)) / 8, 1);
+    }
+
+    /* The orange dash down the middle, half a tile long, drawn from this row
+       toward the next (its height already allows for the row's scale). */
+    .route__row::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      width: 3px;
+      height: calc(var(--eye) * var(--tile) / 2 / (var(--persp) - var(--z) + var(--tile) / 2));
+      margin-left: -1.5px;
+      background: var(--color-accent);
+    }
+
+    .route__stops {
+      position: absolute;
+      inset: 0;
+      display: block;
+      perspective: calc(var(--persp) * 1px);
+      perspective-origin: 50% var(--horizon);
+    }
+
+    /* Each stop stands --depth further on than the one before. --d is how
+       far the reader is past it: below 0 it is still ahead (smaller and
+       fainter), at 0 it is in front, past 0 it comes at the reader and
+       fades. Nothing in a stop is interactive, so none of them takes the
+       pointer, even the ones still on screen at 0 opacity. */
+    .route__stop {
+      --d: calc(var(--route-t) - var(--i));
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 0 var(--gutter) var(--space-3xl);
+      z-index: calc(var(--n) - var(--i));
+      pointer-events: none;
+      transform: translate3d(calc(var(--side) * var(--sway)), 0, calc(min(var(--d) * var(--depth), 600) * 1px));
+      opacity: clamp(0, min(1 + var(--d) * 0.6, 1 - var(--d) * 3.5), 1);
+    }
+
+    .route__sheet {
+      width: min(100%, 27rem);
+      height: auto;
+      padding: clamp(var(--space-lg), 3vw, var(--space-xl));
+    }
+
+    /* The rail: where on the road, and a way to each stop. */
+    .route__rail {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-xl);
+      padding-block: var(--space-xl) var(--space-md);
+      background: linear-gradient(to top, var(--color-paper) 60%, transparent);
+    }
+
+    .route__count {
+      counter-reset: stop calc(var(--route-t) + 1);
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+      color: var(--color-muted);
+    }
+
+    .route__count b {
+      font-weight: 500;
+      color: var(--color-ink);
+    }
+
+    .route__count b::before {
+      content: counter(stop, decimal-leading-zero);
+    }
+
+    .route__marks {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* The road on the rail, drawn as far as the reader has come. */
+    .route__marks::before,
+    .route__marks::after {
+      content: '';
+      position: absolute;
+      inset-inline: calc(50% / var(--n));
+      top: 17px;
+      height: 1px;
+      background: var(--color-rule);
+    }
+
+    .route__marks::after {
+      background: var(--color-accent);
+      transform: scaleX(calc(var(--route-t) / (var(--n) - 1)));
+      transform-origin: left;
+    }
+
+    /* --on is 1 at a stop and 0 half a stop away. The current stop's pin
+       fills and grows, and its label darkens: never colour alone. */
+    .route__marks li {
+      --on: clamp(0, 1 - max(var(--route-t) - var(--i), var(--i) - var(--route-t)) * 2, 1);
+      display: flex;
+      justify-content: center;
+    }
+
+    .route__marks a {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      gap: var(--space-xs);
+      min-width: 44px;
+      min-height: 44px;
+      padding: 12px var(--space-xs) var(--space-2xs);
+      color: color-mix(in oklab, var(--color-ink) calc(var(--on) * 100%), var(--color-muted));
+      font-size: var(--text-sm);
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .route__marks a:hover {
+      color: var(--color-ink);
+    }
+
+    .route__pin {
+      width: 11px;
+      height: 11px;
+      border: var(--rule-hair) solid var(--color-ink);
+      border-radius: 1px;
+      background: color-mix(in oklab, var(--color-accent) calc(var(--on) * 100%), var(--color-paper));
+      scale: calc(1 + var(--on) * 0.45);
+    }
+
+    .route__hint {
+      justify-self: end;
+      opacity: clamp(0, 1 - var(--route-t) * 2, 1);
+    }
+
+    @media (width < 60rem) {
+      .route__place {
+        display: none;
+      }
+    }
+
+    @media (width < 40rem) {
+      .route__rail {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+
+      .route__hint {
+        display: none;
+      }
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Work: a reel of sheets                                              */
+/* ------------------------------------------------------------------ */
+
+.reel {
+  display: flex;
+  flex-direction: column;
+  --card-w: clamp(17rem, 34vw, 30rem);
+  --card-gap: var(--space-xl);
+}
+
+/* The controls come before the slides in the source and show under them. */
+.reel__bar {
+  order: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* Without script there is nothing to drive them; the reel still scrolls. */
+html:not(.js) .reel__bar {
+  display: none;
+}
+
+.reel__hint-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .reel__hint-pointer {
+    display: none;
+  }
+
+  .reel__hint-touch {
+    display: inline;
+  }
+}
+
+.reel__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.reel__controls .btn {
+  touch-action: manipulation;
+}
+
+.reel__markers {
+  display: flex;
+}
+
+/* A 28 by 44 target around a small printed mark. */
+.reel__markers button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.reel__markers button::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: 1px;
+}
+
+/* The current slide's mark is longer and filled: never colour alone. */
+.reel__markers button[aria-current='true']::before {
+  width: 22px;
+  background: var(--color-ink);
+}
+
+.reel__count {
+  justify-self: end;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+.reel__count b {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.reel__track {
+  display: flex;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  /* A swipe that reaches either end stays on the reel; only the reel's
+     axis, so the page still scrolls past it. */
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  /* Room for the crop marks and the shadow, and for the first and last
+     sheets to reach the middle. */
+  padding: var(--space-xl) calc(50% - var(--card-w) / 2) var(--space-2xl);
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+
+.js .reel__track {
+  cursor: grab;
+}
+
+.reel__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.reel__slide {
+  flex: none;
+  display: flex;
+  width: var(--card-w);
+  scroll-snap-align: center;
+}
+
+/* Looping without clones: an end slide is parked beside the current one
+   with order. --current (set by Reel.tsx) has no default here, so without
+   script nothing is parked. --children-count is only set where
+   sibling-count() is unsupported. */
+.reel__slide:first-child {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+}
+
+.reel__slide:last-child {
+  order: calc(-1 * clamp(0, 2 - var(--current), 1));
+}
+
+.reel__card {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-hi);
+  box-shadow: var(--shadow-sheet);
+  --l: 10px;
+  --o: 8px;
+}
+
+.reel__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.reel__visual {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  /* Concentric with the sheet: its radius less the padding between them. */
+  border-radius: max(0px, calc(var(--radius-card) - var(--space-lg)));
+  background: var(--color-paper-2);
+}
+
+.reel__visual img,
+.reel__visual .schematic {
+  width: 100%;
+  height: 100%;
+}
+
+.reel__visual img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.reel__note {
+  position: absolute;
+  left: var(--space-sm);
+  bottom: var(--space-sm);
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-hi);
+  font-size: var(--text-xs);
+}
+
+/* The sheet in the middle shows that it opens. */
+.reel__go {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: 2px;
+  background: var(--color-paper-hi);
+  color: var(--color-ink);
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.reel__slide.is-current .reel__go,
+.reel__card:hover .reel__go {
+  opacity: 1;
+}
+
+.reel__title {
+  margin-top: var(--space-xs);
+  font-size: var(--text-title);
+}
+
+.reel__title button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: inherit;
+  cursor: pointer;
+}
+
+/* The heading's button covers the whole sheet, so any part of it opens. */
+.reel__title button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.reel__title button:focus-visible {
+  outline: none;
+}
+
+.reel__title button:focus-visible::after {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.reel__card:hover .reel__title {
+  text-decoration: underline 1px var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+.reel__summary {
+  color: var(--color-ink-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reel__track {
+    scroll-behavior: smooth;
+  }
+
+  .reel__markers button::before {
+    transition:
+      width var(--dur-short) var(--ease-out),
+      background-color var(--dur-short) var(--ease-out);
+  }
+
+  /* The reel bends like the inside of a drum: a sheet turns its outer edge
+     toward the reader as it leaves the middle. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reel__card {
+      animation: reel-bend auto linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes reel-bend {
+  0% {
+    transform: perspective(1100px) rotateY(-36deg) scale(0.92);
+  }
+
+  50% {
+    transform: perspective(1100px) rotateY(0deg) scale(1);
+  }
+
+  100% {
+    transform: perspective(1100px) rotateY(36deg) scale(0.92);
+  }
+}
+
+@media (width < 40rem) {
+  .reel {
+    --card-w: calc(100vw - 2 * var(--gutter) - 3rem);
+    --card-gap: var(--space-lg);
+  }
+
+  .reel__card {
+    --l: 6px;
+    --o: 4px;
+  }
+
+  .reel__bar {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .reel__hint {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* A project, opened                                                   */
+/* ------------------------------------------------------------------ */
+
+.project-dialog {
+  width: min(100% - 2 * var(--gutter), 76rem);
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--space-xl));
+  margin: auto;
+  padding: 0;
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* Scrolling inside the dialog, or over the backdrop, stays off the page. */
+.project-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.project-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: oklch(16% 0.02 250 / 55%);
+}
+
+.project-dialog__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-ink);
+  background: var(--color-paper);
+}
+
+.project-dialog__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.project-dialog__nav {
+  justify-self: end;
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.project-dialog__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-2xl);
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+.gallery {
+  margin: 0;
+}
+
+.gallery__frame {
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  box-shadow: var(--shadow-sheet);
+  --l: 12px;
+  --o: 12px;
+}
+
+.gallery__frame > img,
+.gallery__frame > .schematic {
   width: 100%;
   height: auto;
   border-radius: var(--radius-card);
 }
 
-.sheet figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-md);
+.gallery__caption {
   margin-top: var(--space-lg);
   font-size: var(--text-sm);
   color: var(--color-ink-2);
 }
 
-.sheet__ratio {
-  flex: none;
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (width < 60rem) {
-  .case__pane {
-    position: static;
-    grid-column: 1 / -1;
-  }
-
-  .case__shots {
-    grid-column: 1 / -1;
-    margin-top: var(--space-2xl);
-    padding-inline: var(--space-md);
-    gap: var(--space-2xl);
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* The other projects, as an index                                     */
-/* ------------------------------------------------------------------ */
-
-.index {
-  margin: var(--space-3xl) 0 0;
+.gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.index > li {
-  padding-block: var(--space-xl);
-}
-
-.index__row {
-  align-items: start;
-  row-gap: var(--space-sm);
-}
-
-.index__name {
-  grid-column: 1 / span 4;
-}
-
-.index__name h3 {
-  position: relative;
-  display: inline-block;
-}
-
-/* Hovering a row draws a guide under its name. */
-.index__name h3::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: -6px;
-  height: 1px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.index > li:hover .index__name h3::after {
-  transform: scaleX(1);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .index__name h3::after {
-    transition: transform var(--dur-long) var(--ease-out);
-  }
-}
-
-.index__name p {
-  margin-top: var(--space-sm);
-}
-
-.index__body {
-  grid-column: 5 / span 6;
+.gallery__thumbs button {
   display: grid;
+  gap: var(--space-2xs);
+  width: 100%;
+  padding: var(--space-2xs);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
+}
+
+.gallery__thumbs button:hover {
+  color: var(--color-ink);
+}
+
+/* The capture on show: an ink edge, doubled, and ink text. */
+.gallery__thumbs button[aria-pressed='true'] {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+  color: var(--color-ink);
+}
+
+.gallery__thumbs img {
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: top;
+  /* Concentric with the thumb: its radius less the border and padding. */
+  border-radius: max(0px, calc(var(--radius-card) - var(--rule-hair) - var(--space-2xs)));
+}
+
+.project-dialog__info {
+  display: grid;
+  align-content: start;
   gap: var(--space-md);
+}
+
+.project-dialog__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.project-dialog__info h1 {
+  max-width: none;
+  font-size: var(--text-section);
+  line-height: 1;
+}
+
+.project-dialog__desc {
   color: var(--color-ink-2);
 }
 
-.index__year {
-  grid-column: 11 / -1;
-  text-align: end;
-  font-variant-numeric: tabular-nums;
+.project-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.project-dialog__private {
+  margin-top: var(--space-sm);
 }
 
 @media (width < 60rem) {
-  .index__name,
-  .index__body,
-  .index__year {
-    grid-column: 1 / -1;
-    text-align: start;
+  .project-dialog__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+    padding: var(--space-xl) var(--space-lg);
   }
+
+  /* The name first, then the pictures. */
+  .project-dialog__info {
+    order: -1;
+  }
+}
+
+@media (width < 40rem) {
+  .project-dialog {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .project-dialog__bar {
+    padding-inline: var(--space-md);
+  }
+
+  .gallery__thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* It rises into place and fades back out (display and overlay keep it on
+   screen while it fades). */
+@media (prefers-reduced-motion: no-preference) {
+  .project-dialog,
+  .project-dialog::backdrop {
+    transition:
+      opacity var(--dur-long) var(--ease-out),
+      translate var(--dur-long) var(--ease-out),
+      display var(--dur-long),
+      overlay var(--dur-long);
+    transition-behavior: allow-discrete;
+  }
+
+  .project-dialog:not([open]) {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  .project-dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+}
+
+@starting-style {
+  .project-dialog[open] {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  .project-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Schematics: the systems that can't be shown                         */
+/* ------------------------------------------------------------------ */
+
+/* Ink hairlines that stay 1px at any size; the text bars and labels scale
+   with the drawing. */
+.schematic {
+  display: block;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.schematic :where(line, rect, circle, path) {
+  vector-effect: non-scaling-stroke;
+}
+
+.schematic .s-paper {
+  fill: var(--color-paper-hi);
+}
+
+.schematic .s-soft {
+  fill: var(--color-paper-2);
+  stroke: none;
+}
+
+.schematic .s-rule {
+  stroke: var(--color-rule);
+}
+
+.schematic .s-text {
+  vector-effect: none;
+  stroke: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  stroke-width: 4;
+}
+
+.schematic .s-strong {
+  stroke: color-mix(in oklab, var(--color-ink) 50%, transparent);
+}
+
+.schematic .s-ink {
+  fill: var(--color-ink);
+  stroke: none;
+}
+
+.schematic .s-accent {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+.schematic text {
+  fill: var(--color-ink-2);
+  stroke: none;
+  font: 500 11px var(--font-body);
+  text-anchor: middle;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1221,16 +1868,23 @@ html:not(.js) .stack__pause {
   /* Forced Colors repaints backgrounds, so the 1px lines are redrawn as
      borders, which it keeps (in a system colour). */
   .guide,
-  .case__steps li::after,
   .site-menu a::after,
-  .index__name h3::after {
+  .route__marks::after {
     height: 0;
     border-top: 1px solid CanvasText;
   }
 
-  .sheet__frame,
+  .route__sheet,
+  .reel__card,
+  .gallery__frame,
   .board {
     border: 1px solid CanvasText;
+  }
+
+  /* The ground is a painted texture; the stops and the rail carry the
+     route on their own. */
+  .route__ground {
+    display: none;
   }
 
   .specimen[aria-selected='true'] {
