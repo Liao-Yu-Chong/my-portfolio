@@ -313,6 +313,7 @@ export function Reel({ projects }: { projects: Project[] }) {
                 <div className="reel__visual">
                   {cover ? (
                     <img
+                      className={p.game ? 'reel__game-cover' : undefined}
                       src={asset(cover.src)}
                       alt=""
                       width={cover.width}
@@ -327,14 +328,25 @@ export function Reel({ projects }: { projects: Project[] }) {
                       <span className="reel__note label">示意圖</span>
                     </>
                   ) : null}
-                  <span className="reel__go" aria-hidden="true">
-                    <ArrowUpRightIcon />
-                  </span>
+                  {!p.game ? (
+                    <span className="reel__go" aria-hidden="true">
+                      <ArrowUpRightIcon />
+                    </span>
+                  ) : null}
                 </div>
                 <h3 className="reel__title">
                   <button type="button" aria-describedby={`reel-summary-${i}`} onClick={(e) => onCard(e, i)}>
                     {p.name}
-                    <span className="visually-hidden">，看詳情</span>
+                    {p.game ? (
+                      <span className="reel__play">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                          <path d="M2 1 11 6 2 11Z" />
+                        </svg>
+                        直接玩
+                      </span>
+                    ) : (
+                      <span className="visually-hidden">，看詳情</span>
+                    )}
                   </button>
                 </h3>
                 <p id={`reel-summary-${i}`} className="reel__summary">

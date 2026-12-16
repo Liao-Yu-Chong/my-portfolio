@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import type { Project } from '@/lib/site-data';
 import { asset } from '@/lib/asset';
 import { ButtonLink } from '@/components/ui/Cta';
@@ -8,6 +9,9 @@ import { Schematic } from '@/components/site/Schematic';
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CloseIcon, GitHubIcon } from '@/components/ui/Icons';
 
 const pad = (n: number) => String(n).padStart(2, '0');
+const HarborStart = dynamic(() => import('@/components/site/harbor/HarborStart'), {
+  loading: () => <p role="status">載入賽道中…</p>,
+});
 
 type Props = {
   projects: Project[];
@@ -120,9 +124,11 @@ export function ProjectDialog({ projects, index, onIndex, onClose }: Props) {
             </div>
           </div>
 
-          <div className="project-dialog__body">
+          <div className={`project-dialog__body${p.game ? ' project-dialog__body--game' : ''}`}>
             <div className="project-dialog__media">
-              {capture ? (
+              {p.game === 'harbor-start' ? (
+                index !== null ? <HarborStart /> : null
+              ) : capture ? (
                 <>
                   <figure className="gallery">
                     <div className="gallery__frame crop">

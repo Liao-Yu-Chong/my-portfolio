@@ -184,6 +184,8 @@ export type Project = {
    * 內部系統沒有截圖就留空，改用 schematic 畫一張示意圖。
    */
   captures?: { src: string; width: number; height: number; label: string; caption: string }[];
+  /** 可直接在作品視窗玩的遊戲，輪播仍使用第一張截圖。 */
+  game?: 'harbor-start';
   /** 沒有截圖時的示意圖：erp 表單與表格、chat 對話介面、flow 簽核流程 */
   schematic?: 'erp' | 'chat' | 'flow';
   live?: string;
@@ -194,6 +196,20 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    name: '高雄港起跑挑戰',
+    kind: '個人專案，互動遊戲',
+    context: 'Personal',
+    year: '2026',
+    summary: '五盞紅燈全熄，立刻起跑。你的反應能快過 200 毫秒嗎？',
+    description:
+      '把 F1 Grid 的起跑燈搬到高雄港，用像素畫出 85 大樓和港邊的貨櫃吊車。選好塗裝，按下「開始挑戰」。每回合熄燈時間都不同，等五盞紅燈全熄，再按一次按鈕或空白鍵。提早按就算搶跑。',
+    game: 'harbor-start',
+    captures: [
+      { src: '/work/harbor-start.png', width: 262, height: 180, label: '起跑線', caption: '高雄港起跑線上的賽車與五盞紅燈。' },
+    ],
+    tags: ['React', 'TypeScript', 'Canvas 2D'],
+  },
   {
     name: 'F1 Grid',
     kind: '個人專案，F1 資料小站',
