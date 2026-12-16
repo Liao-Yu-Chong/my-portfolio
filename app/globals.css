@@ -310,8 +310,22 @@ main:focus {
 .masthead__name a {
   display: inline-flex;
   align-items: center;
+  gap: 0.32em;
   min-height: 44px;
   text-decoration: none;
+}
+
+.masthead__logo {
+  width: 1.32em;
+  height: auto;
+  flex: none;
+  transform: translateY(0.03em);
+}
+
+@media (max-width: 35rem) {
+  .masthead__name {
+    font-size: min(6.7vw, 1.9375rem);
+  }
 }
 
 .masthead__role {
