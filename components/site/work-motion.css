@@ -1,0 +1,107 @@
+.reel__lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #111725;
+  stroke: #242737;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the sheet's scroll-driven transform intact. Only the print moves. */
+  .reel__visual img:not(.reel__game-cover),
+  .reel__go svg,
+  .reel__play svg {
+    transition: transform var(--dur-long) var(--ease-out);
+  }
+
+  .reel__track:not(.is-dragging) .is-current .reel__card:is(:hover, :has(:focus-visible)) {
+    & .reel__visual img:not(.reel__game-cover) {
+      transform: scale(1.035);
+    }
+    & .reel__go svg {
+      transform: translate(3px, -3px);
+    }
+    & .reel__play svg {
+      transform: translateX(-3px);
+    }
+    & .reel__lights {
+      animation: reveal-lamps 800ms steps(5);
+    }
+  }
+
+  /* Peel back the five masks one at a time, leaving the original cover. */
+  @keyframes reveal-lamps {
+    from { opacity: 1; clip-path: inset(0 0 0 23%); }
+    to { opacity: 1; clip-path: inset(0 0 0 77%); }
+  }
+
+  /* Project and capture changes keep their navigation controls in place. */
+  .project-dialog[open] .project-dialog__info,
+  .project-dialog[open] .gallery {
+    animation: turn-sheet var(--dur-long) var(--ease-out) backwards;
+  }
+
+  @keyframes turn-sheet {
+    from { opacity: .2; transform: translateY(10px); }
+  }
+
+  /* Run a single demonstration when the drawing is selected or opened. */
+  :is(.reel__slide.is-current, .project-dialog[open]) .schematic {
+    & .s-cell,
+    & .s-reply {
+      stroke-dasharray: 1;
+      animation: fill-field 320ms var(--ease-out) backwards;
+    }
+    & .s-reply {
+      animation-timing-function: steps(16);
+      animation-delay: 240ms;
+    }
+    & .s-reply + .s-reply { animation-delay: 560ms; }
+    & .s-reply + .s-reply + .s-reply {
+      animation-duration: 160ms;
+      animation-timing-function: steps(8);
+      animation-delay: 880ms;
+    }
+    & .s-caret {
+      animation: typing-caret 800ms steps(16) 240ms backwards;
+    }
+    & .s-step {
+      animation: sign-off 520ms ease-in-out 200ms;
+    }
+    & .s-step:nth-child(2 of .s-step) { animation-delay: 440ms; }
+    & .s-step:nth-child(3 of .s-step) { animation-delay: 680ms; }
+    & .s-approved {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: approved 360ms var(--ease-out) 940ms backwards;
+    }
+  }
+
+  @keyframes fill-field {
+    from { stroke-dashoffset: 1; }
+  }
+
+  /* Follow each reply line's endpoint, then wrap to the next baseline. */
+  @keyframes typing-caret {
+    0%     { transform: translate(-70px, -20px); }
+    39.9%  { transform: translate(102px, -20px); }
+    40%    { transform: translate(-70px, -10px); }
+    79.9%  { transform: translate(88px, -10px); }
+    80%    { transform: translate(-70px, 0); animation-timing-function: steps(8); }
+    100%   { transform: translate(0, 0); }
+  }
+
+  @keyframes sign-off {
+    0%, 100% { fill: transparent; stroke: var(--color-ink); }
+    50% { fill: color-mix(in oklab, var(--color-accent) 22%, transparent); stroke: var(--color-accent); }
+  }
+
+  @keyframes approved {
+    from { transform: scale(0); }
+    65% { transform: scale(1.4); }
+    to { transform: scale(1); }
+  }
+}

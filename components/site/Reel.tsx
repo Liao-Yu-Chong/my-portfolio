@@ -6,6 +6,7 @@ import { asset } from '@/lib/asset';
 import { Schematic } from '@/components/site/Schematic';
 import { ProjectDialog } from '@/components/site/ProjectDialog';
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from '@/components/ui/Icons';
+import './work-motion.css';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -327,6 +328,14 @@ export function Reel({ projects }: { projects: Project[] }) {
                       <Schematic kind={p.schematic} />
                       <span className="reel__note label">示意圖</span>
                     </>
+                  ) : null}
+                  {p.game === 'harbor-start' ? (
+                    /* Each cover light is masked in the original image's pixel coordinates. */
+                    <svg className="reel__lights" viewBox="0 0 262 180" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+                      {[75, 103, 131, 159, 187].map((x) => (
+                        <circle key={x} cx={x} cy="31" r="10" />
+                      ))}
+                    </svg>
                   ) : null}
                   {!p.game ? (
                     <span className="reel__go" aria-hidden="true">

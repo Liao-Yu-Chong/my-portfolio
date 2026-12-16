@@ -14,8 +14,14 @@ export function Footer() {
   return (
     <footer className="close proof">
       <div className="container">
-        <p className="close__sign">
-          {profile.name} {profile.nameEn}
+        <p className="close__sign" data-reveal="signature">
+          {profile.name}{' '}
+          <span>
+            {profile.nameEn}
+            <svg viewBox="0 0 240 25" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M3 16C61 7 158 4 222 6Q244 7 227 10C199 14 101 15 87 21Q141 17 178 18" />
+            </svg>
+          </span>
         </p>
         <p className="close__date label">寫於高雄，{builtOn}</p>
 

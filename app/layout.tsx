@@ -60,7 +60,7 @@ export const viewport: Viewport = {
 };
 
 /* Runs before first paint, so a saved choice never flashes the other mode,
-   and marks the page as scripted for the one reveal (visible without it). */
+   and marks the page as scripted for progressive enhancement. */
 const bootScript = `try{var m=localStorage.getItem('mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m}catch(e){}document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

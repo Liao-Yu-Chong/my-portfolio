@@ -13,8 +13,10 @@ type Props = {
  */
 export function SectionHeader({ title, lead, id }: Props) {
   return (
-    <div className="grid-12 head">
-      <h2 id={id}>{title}</h2>
+    <div className="grid-12 head" data-reveal="heading">
+      <h2 id={id}>
+        <span>{title}</span>
+      </h2>
       {lead ? <p className="lead">{lead}</p> : null}
     </div>
   );

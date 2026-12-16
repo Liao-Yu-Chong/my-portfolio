@@ -43,15 +43,33 @@ h3 {
   background-image: none;
 }
 
-.proof--fade::before {
-  content: '';
+.proof--fade::before,
+.proof__grid {
   position: absolute;
   inset: 0;
   z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, var(--color-ink) 60%, transparent);
+}
+
+.proof--fade::before {
+  content: '';
   background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px);
   background-size: 160px 160px, 24px 24px;
-  /* A mask reads only alpha, so any opaque token does. */
-  mask-image: linear-gradient(to bottom, var(--color-ink) 60%, transparent);
+}
+
+.proof__grid {
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.proof__grid[data-ready] {
+  visibility: visible;
+}
+
+.proof--fade:has(.proof__grid[data-ready])::before {
+  background-image: var(--grain);
 }
 
 .grid-12 {
@@ -207,9 +225,23 @@ h3 {
     transition: scale var(--dur-short) var(--ease-out);
   }
 
-  .btn.crop:hover::before {
+  .btn.crop:is(:hover, :focus-visible)::before {
     scale: 1.06 1.18;
   }
+
+  .btn:is(:hover, :focus-visible) .icon-draw path {
+    stroke-dasharray: 1;
+    animation: trace-ink 520ms var(--ease-out) backwards;
+  }
+
+  .btn:is(:hover, :focus-visible) .icon-draw path + path {
+    animation-delay: 90ms;
+  }
+}
+
+@keyframes trace-ink {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 
 /* Links in running text: the underline turns orange on hover. */
@@ -373,6 +405,24 @@ main:focus {
   .site-menu a::after {
     transition: transform var(--dur-long) var(--ease-out);
   }
+
+  .site-menu a:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+
+  /* The sticky rule measures the page, including the long career road. */
+  @supports (animation-timeline: scroll(root block)) {
+    .bar::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--color-accent);
+      transform-origin: left;
+      animation: guide-draw auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
 }
 
 @media (width >= 60rem) {
@@ -494,18 +544,12 @@ main:focus {
   bottom: 0;
   pointer-events: none;
   border-inline: 1px solid var(--color-accent);
-  opacity: 0;
-  transition: opacity var(--dur-short) var(--ease-out);
-}
-
-.measure.is-on {
-  opacity: 1;
+  background: color-mix(in oklab, var(--color-accent) 7%, transparent);
 }
 
 .measure__readout {
   position: absolute;
   top: calc(100% + 6px);
-  left: 50%;
   translate: -50% 0;
   padding: var(--space-3xs) var(--space-xs);
   border: 1px solid var(--color-accent);
@@ -518,6 +562,29 @@ main:focus {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Leave the probe in the normal line box while each word settles onto it. */
+  .hero__word {
+    display: inline-block;
+    max-width: 100%;
+    transform-origin: left bottom;
+    animation: typeset 650ms var(--ease-out) calc(65ms + var(--i) * 62ms) backwards;
+  }
+
+  .hero__intro,
+  .hero__actions {
+    animation: set-line 560ms var(--ease-out) 470ms backwards;
+  }
+
+  .hero__actions {
+    animation-delay: 570ms;
+  }
+
+  .measure,
+  .measure__readout {
+    transition: left 110ms var(--ease-out), width 110ms var(--ease-out);
+    animation: fade-in var(--dur-micro) var(--ease-out);
+  }
+
   .guide {
     animation: guide-draw 900ms var(--ease-out) both;
     animation-delay: calc(200ms + var(--i, 0) * 90ms);
@@ -527,6 +594,23 @@ main:focus {
     animation: fade-in var(--dur-long) var(--ease-out) both;
     animation-delay: calc(700ms + var(--i, 0) * 90ms);
   }
+}
+
+@keyframes typeset {
+  from {
+    opacity: 0;
+    transform: translateY(.42em) rotate(2deg);
+    clip-path: inset(0 -.1em 100% -.1em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-.2em -.1em -.3em -.1em);
+  }
+}
+
+@keyframes set-line {
+  from { opacity: 0; transform: translateY(14px); }
 }
 
 @keyframes guide-draw {
@@ -620,6 +704,48 @@ main:focus {
 .head .lead {
   grid-column: 8 / -1;
   color: var(--color-ink-2);
+}
+
+/* A moving edge sets each title from left to right. Both the mask and the
+   orange edge follow the actual width of the heading, including wraps. */
+@media (prefers-reduced-motion: no-preference) {
+  .head h2 {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .head h2 span {
+    display: block;
+  }
+
+  .head.is-in h2 span {
+    animation: print-heading 650ms var(--ease-in-out) backwards;
+  }
+
+  .head.is-in h2::after {
+    content: '';
+    position: absolute;
+    inset: .05em -.07em 0;
+    pointer-events: none;
+    border-right: 2px solid var(--color-accent);
+    opacity: 0;
+    animation: print-edge 650ms var(--ease-in-out);
+  }
+
+  .head.is-in .lead {
+    animation: set-line 520ms var(--ease-out) 180ms backwards;
+  }
+}
+
+@keyframes print-heading {
+  from { clip-path: inset(-.15em 100% -.25em -.07em); }
+  to { clip-path: inset(-.15em -.07em -.25em -.07em); }
+}
+
+@keyframes print-edge {
+  from { transform: translateX(-100%); opacity: 1; }
+  to { transform: translateX(0); opacity: .8; }
 }
 
 @media (width < 60rem) {
@@ -1691,8 +1817,7 @@ html:not(.js) .reel__bar {
 
 @media (prefers-reduced-motion: no-preference) {
   .board [role='tabpanel']:not([hidden]) .board__items li {
-    animation: fade-in var(--dur-long) var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 40ms);
+    animation: set-line var(--dur-long) var(--ease-out) calc(var(--i) * 38ms) backwards;
   }
 }
 
@@ -1763,6 +1888,39 @@ html:not(.js) .reel__bar {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .specimen__face,
+  .specimen::before {
+    transition: transform var(--dur-long) var(--ease-out);
+  }
+
+  .specimen:is(:hover, :focus-visible)::before {
+    transform: scale(1.025, 1.06);
+  }
+
+  .specimen[aria-selected='true'] .specimen__face {
+    transform: translateX(14px);
+  }
+
+  .specimen__face::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent);
+    transform: scale(0);
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+
+  .specimen__face {
+    position: relative;
+  }
+
+  .specimen[aria-selected='true'] .specimen__face::before {
+    transform: scale(1);
+  }
+
   .stack.is-running .specimen[aria-selected='true'] .specimen__timer {
     animation: timer-fill var(--rotate-ms, 5000ms) linear both;
   }
@@ -1858,34 +2016,37 @@ html:not(.js) .stack__pause {
   transition: text-decoration-color var(--dur-short) var(--ease-out);
 }
 
-.contacts a:hover .contacts__value {
+.contacts a:is(:hover, :focus-visible) .contacts__value {
   text-decoration-color: var(--color-accent);
 }
 
-/* The one reveal on the page: the letter's lines arrive in order. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-.js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    transition:
-      opacity var(--dur-long) var(--ease-out),
-      transform var(--dur-long) var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 70ms);
+  .letter .is-in {
+    animation: set-line var(--dur-long) var(--ease-out) calc(var(--i) * 70ms) backwards;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
+  .letter .is-in:focus-within {
+    animation-delay: -1s;
+  }
+
+  .contacts a {
+    position: relative;
+  }
+
+  .contacts a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--color-accent);
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform var(--dur-long) var(--ease-out);
+  }
+
+  .contacts a:is(:hover, :focus-visible)::after {
+    transform-origin: left;
+    transform: scaleX(1);
   }
 }
 
@@ -1916,8 +2077,32 @@ html:not(.js) .stack__pause {
   letter-spacing: var(--tracking-display);
 }
 
+.close__sign span {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+
+.close__sign svg {
+  position: absolute;
+  inset: calc(100% - .03em) 0 auto;
+  width: 100%;
+  height: .37em;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .close__sign.is-in path {
+    stroke-dasharray: 1;
+    animation: trace-ink 950ms var(--ease-in-out) 160ms backwards;
+  }
+}
+
 .close__date {
-  margin-top: var(--space-sm);
+  margin-top: var(--space-lg);
 }
 
 .close__notes {

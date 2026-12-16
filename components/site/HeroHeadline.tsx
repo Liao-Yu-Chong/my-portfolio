@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 
 type Guide = { key: string; label: string; units: number; y: number; labelY: number };
 
@@ -106,7 +106,9 @@ export function HeroHeadline({ text }: { text: string }) {
         offset = range.startOffset;
       }
     }
-    if (!node || node.nodeType !== Node.TEXT_NODE || !node.textContent) return setMeasure(null);
+    if (!node || !event.currentTarget.contains(node) || node.nodeType !== Node.TEXT_NODE || !node.textContent) {
+      return setMeasure(null);
+    }
 
     // The caret lands between letters; take whichever neighbour the pointer is over.
     const content = node.textContent;
@@ -116,13 +118,19 @@ export function HeroHeadline({ text }: { text: string }) {
       r.setStart(node, i);
       r.setEnd(node, i + 1);
       const rect = r.getBoundingClientRect();
-      return event.clientX >= rect.left && event.clientX <= rect.right ? { i, rect } : null;
+      const inside =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+      return inside ? { i, rect } : null;
     };
     const hit = pick(offset) ?? pick(offset - 1);
     if (!hit || !content[hit.i].trim()) return setMeasure(null);
 
     const char = content[hit.i];
     const boxLeft = box.getBoundingClientRect().left;
+    if (measure?.left === hit.rect.left - boxLeft && measure.char === char) return;
     setMeasure({
       left: hit.rect.left - boxLeft,
       width: hit.rect.width,
@@ -135,7 +143,14 @@ export function HeroHeadline({ text }: { text: string }) {
     <div ref={boxRef} className="hero__head">
       <h1 id="hero-title" ref={headRef} onPointerMove={onPointerMove} onPointerLeave={() => setMeasure(null)}>
         <span ref={probeRef} className="hero__probe" aria-hidden="true" />
-        {text}
+        {text.split(' ').map((word, i) => (
+          <Fragment key={i}>
+            {i > 0 ? ' ' : null}
+            <span className="hero__word" style={{ '--i': i } as React.CSSProperties}>
+              {word}
+            </span>
+          </Fragment>
+        ))}
       </h1>
 
       <div className="guides" aria-hidden="true">
@@ -151,16 +166,17 @@ export function HeroHeadline({ text }: { text: string }) {
             {g.label} {g.units}
           </span>
         ))}
-        <div
-          className={`measure${measure ? ' is-on' : ''}`}
-          style={measure ? { left: measure.left, width: measure.width } : undefined}
-        >
-          {measure ? (
-            <span className="measure__readout">
+        {measure ? (
+          <>
+            <div className="measure" style={{ left: measure.left, width: measure.width }} />
+            <span
+              className="measure__readout"
+              style={{ left: `clamp(3rem, ${measure.left + measure.width / 2}px, 100% - 3rem)` }}
+            >
               {measure.char} 寬 {measure.units}
             </span>
-          ) : null}
-        </div>
+          </>
+        ) : null}
       </div>
     </div>
   );

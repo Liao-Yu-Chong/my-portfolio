@@ -55,7 +55,9 @@ function Erp() {
         COLS.map((x, c) => (
           <line
             key={`${r}-${c}`}
-            className={r === 0 ? 's-text s-strong' : 's-text'}
+            className={r === 0 ? 's-text s-strong' : 's-text s-cell'}
+            pathLength={1}
+            style={{ animationDelay: `${180 + r * 75}ms` }}
             x1={x}
             y1={y}
             x2={x + COL_W[c] - ((r * 7 + c * 5) % 12)}
@@ -83,10 +85,10 @@ function Chat() {
       <line className="s-text" x1="178" y1="94" x2="282" y2="94" />
       <circle cx="30" cy="128" r="9" />
       <rect x="46" y="118" width="196" height="46" rx="3" />
-      <line className="s-text" x1="56" y1="130" x2="228" y2="130" />
-      <line className="s-text" x1="56" y1="140" x2="214" y2="140" />
-      <line className="s-text" x1="56" y1="150" x2="126" y2="150" />
-      <rect className="s-accent" x="132" y="144" width="2.5" height="12" />
+      <line className="s-text s-reply" pathLength={1} x1="56" y1="130" x2="228" y2="130" />
+      <line className="s-text s-reply" pathLength={1} x1="56" y1="140" x2="214" y2="140" />
+      <line className="s-text s-reply" pathLength={1} x1="56" y1="150" x2="126" y2="150" />
+      <rect className="s-accent s-caret" x="132" y="144" width="2.5" height="12" />
       <rect x="24" y="180" width="272" height="22" rx="2" />
       <line className="s-text" x1="34" y1="191" x2="120" y2="191" />
       <circle className="s-ink" cx="283" cy="191" r="7" />
@@ -102,20 +104,20 @@ function Flow() {
       <circle cx="34" cy="104" r="7" />
       <path d="M41 104h17" />
       <path className="s-head" d="M54 100l5 4-5 4" />
-      <rect x="60" y="88" width="56" height="32" rx="2" />
+      <rect className="s-step" x="60" y="88" width="56" height="32" rx="2" />
       <text x="88" y="108">申請</text>
       <path d="M116 104h20" />
       <path className="s-head" d="M132 100l5 4-5 4" />
-      <path d="M166 80l28 24-28 24-28-24z" />
+      <path className="s-step" d="M166 80l28 24-28 24-28-24z" />
       <text x="166" y="108">簽核</text>
       <path d="M194 104h20" />
       <path className="s-head" d="M210 100l5 4-5 4" />
-      <rect x="216" y="88" width="52" height="32" rx="2" />
+      <rect className="s-step" x="216" y="88" width="52" height="32" rx="2" />
       <text x="242" y="108">財務</text>
       <path d="M268 104h14" />
       <path className="s-head" d="M278 100l5 4-5 4" />
       <circle cx="292" cy="104" r="8" />
-      <circle className="s-accent" cx="292" cy="104" r="4.5" />
+      <circle className="s-accent s-approved" cx="292" cy="104" r="4.5" />
       <path className="s-rule" d="M166 128v26" />
       <path className="s-head" d="M162 150l4 5 4-5" />
       <rect className="s-soft" x="140" y="156" width="52" height="28" rx="2" />

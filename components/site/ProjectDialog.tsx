@@ -124,13 +124,13 @@ export function ProjectDialog({ projects, index, onIndex, onClose }: Props) {
             </div>
           </div>
 
-          <div className={`project-dialog__body${p.game ? ' project-dialog__body--game' : ''}`}>
+          <div key={p.name} className={`project-dialog__body${p.game ? ' project-dialog__body--game' : ''}`}>
             <div className="project-dialog__media">
               {p.game === 'harbor-start' ? (
                 index !== null ? <HarborStart /> : null
               ) : capture ? (
                 <>
-                  <figure className="gallery">
+                  <figure key={capture.src} className="gallery">
                     <div className="gallery__frame crop">
                       {/* The figcaption says what the capture shows. */}
                       <img src={asset(capture.src)} alt="" width={capture.width} height={capture.height} />

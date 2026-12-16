@@ -3,11 +3,8 @@
 import { useEffect } from 'react';
 
 /**
- * Starts the page's one reveal: every [data-reveal] element gets .is-in as
- * it scrolls into view (globals.css staggers them by --i). The elements are
- * visible without script — the hidden start state only applies under the
- * .js class the boot script sets — and under reduced motion they are simply
- * there. Render once, anywhere on the page.
+ * Mark each heading, contact line and signature once. CSS adds the motion
+ * only after intersection, so a delayed script can't hide any content.
  */
 export function RevealObserver() {
   useEffect(() => {
@@ -21,7 +18,7 @@ export function RevealObserver() {
           }
         });
       },
-      { rootMargin: '0px 0px -10% 0px' },
+      { threshold: 0.08 },
     );
     targets.forEach((el) => io.observe(el));
     return () => io.disconnect();

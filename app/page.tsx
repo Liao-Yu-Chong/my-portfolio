@@ -5,6 +5,7 @@ import { Projects } from '@/components/site/Projects';
 import { Skills } from '@/components/site/Skills';
 import { Contact } from '@/components/site/Contact';
 import { Footer } from '@/components/site/Footer';
+import { RevealObserver } from '@/components/ui/Reveal';
 
 /**
  * Hallmark draw f9a281, Feature Stack: the hero, then where it is (Right
@@ -26,6 +27,7 @@ export default function Page() {
       </main>
       {/* Outside <main> so it is exposed as the page's contentinfo landmark. */}
       <Footer />
+      <RevealObserver />
     </>
   );
 }

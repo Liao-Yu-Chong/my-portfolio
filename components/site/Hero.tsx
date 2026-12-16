@@ -3,6 +3,7 @@ import { contact, profile } from '@/lib/site-data';
 import { asset } from '@/lib/asset';
 import { GitHubIcon, MailIcon } from '@/components/ui/Icons';
 import { HeroHeadline } from '@/components/site/HeroHeadline';
+import { ProofGrid } from '@/components/site/ProofGrid';
 import { HeroMail } from '@/components/site/HeroMail';
 import { ButtonLink } from '@/components/ui/Cta';
 
@@ -16,6 +17,7 @@ export function Hero() {
 
   return (
     <section id="top" className="hero proof proof--fade" aria-labelledby="hero-title">
+      <ProofGrid />
       <div className="container">
         <HeroHeadline text={profile.headline} />
 

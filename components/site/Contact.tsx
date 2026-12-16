@@ -4,7 +4,6 @@ import type { CSSProperties } from 'react';
 import { contact } from '@/lib/site-data';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ButtonLink, externalAttrs, useEmailLinks } from '@/components/ui/Cta';
-import { RevealObserver } from '@/components/ui/Reveal';
 import { MailIcon } from '@/components/ui/Icons';
 
 /** --i for the reveal's stagger. */
@@ -12,7 +11,7 @@ const at = (i: number) => ({ '--i': i }) as CSSProperties;
 
 /**
  * Contact, set as a letter: the statement, why to write, then the ways to
- * reach me as a set of rows. Its lines are the page's one reveal.
+ * reach me as a set of rows. Its lines appear in reading order.
  */
 export function Contact() {
   const { address, composeUrl } = useEmailLinks();
@@ -25,7 +24,6 @@ export function Contact() {
 
   return (
     <section id="contact" className="section" aria-labelledby="contact-title">
-      <RevealObserver />
       <div className="container">
         <SectionHeader id="contact-title" title="Say hello" lead="職缺、專案合作，或只是想聊聊前端，都歡迎。" />
 
