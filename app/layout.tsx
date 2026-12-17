@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Hedvig_Letters_Serif, Noto_Sans_TC, Noto_Serif_TC } from 'next/font/google';
+import { PointerEffects } from '@/components/ui/PointerEffects';
 import './globals.css';
+import './pointer-effects.css';
 
 /* Studio's two faces, self-hosted at build time. Hedvig Letters Serif is the
    heads, the wordmark and figures; its optical-size axis keeps the hand
@@ -80,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           跳到主要內容
         </a>
         {children}
+        <PointerEffects />
       </body>
     </html>
   );
