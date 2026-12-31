@@ -1,49 +1,48 @@
 <!doctype html>
 <!-- Source of app/opengraph-image.png, the picture shown when the site's link
-     is shared. After changing the headline or name here, render it again
-     (Chrome, 1200x630) from the project root:
+     is shared. LINE crops it to the middle square, so that square (x 285 to 915)
+     has to work alone. After a change here, render it again (Chrome, 1200x630)
+     from the project root:
 
      chrome --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot=<root>\app\opengraph-image.png file:///<root>/assets/og.html
 -->
 <html lang="zh-Hant">
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Noto+Sans+TC:wght@500&family=Noto+Serif+TC&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Noto+Serif+TC&display=block">
 <style>
   /* The site's dark mode (app/tokens.css). */
-  :root { --paper: oklch(16% .012 215); --ink: oklch(94% .012 250); --ink-2: oklch(81% .016 245); --accent: oklch(72% .17 40); }
+  :root { --paper: oklch(16% .012 215); --ink: oklch(94% .012 250); --accent: oklch(72% .17 40); }
   * { box-sizing: border-box; margin: 0; }
   body {
-    position: relative; width: 1200px; height: 630px; overflow: hidden; padding: 64px 72px;
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
     color: var(--ink); background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / .13) 1px, transparent 1.4px) 0 0 / 24px 24px var(--paper);
     font-family: 'Hedvig Letters Serif', 'Noto Serif TC', serif;
   }
-  header { display: flex; align-items: center; gap: 18px; font-size: 44px; line-height: 1; letter-spacing: -.01em; }
-  header svg { width: 62px; }
-  header span { margin-left: auto; font: 500 28px/1 'Noto Sans TC', sans-serif; letter-spacing: 0; color: var(--ink-2); }
-  h1 { position: absolute; left: 72px; bottom: 60px; font-size: 118px; font-weight: 400; line-height: 1.02; letter-spacing: -.022em; }
-  h1 i { display: inline-block; width: 0; height: 0; }
-  img { position: absolute; right: 72px; bottom: 78px; width: 196px; border-radius: 3px; }
+  img { position: absolute; left: 285px; top: 0; width: 630px; height: 630px; }
+  p { position: absolute; bottom: 64px; font-size: 52px; line-height: 1.12; letter-spacing: -.02em; white-space: nowrap; }
+  p i { display: inline-block; width: 0; height: 0; }
+  .name { left: 36px; }
+  .role { left: 951px; }
+  svg { position: absolute; left: 36px; top: 56px; width: 124px; }
   .guide { position: absolute; inset-inline: 0; height: 2px; background: var(--accent); }
 </style>
 <body>
-  <header>
-    <svg viewBox="0 0 155 100" fill="currentColor"><path d="M0 0H21L45 36C51 14 70 0 95.5 0H102L89.25 17C72.5 20.4 60.5 33.5 60.5 50.25C60.5 69.1 75 82.5 94.5 82.5H131L117.875 100H94.5C67 100 46.5 82.6 42.5 59.5ZM72 62.25C81 50 73.5 28.7 110 13C119.5 8.913 126 9.5 133 0H155C144 16.5 137.15 19.9 116 29C93 38.896 98 56 87 72C77 72 73 68.75 72 62.25Z"/></svg>
-    廖宥驄 Evan Liao
-    <span>前端工程師，高雄</span>
-  </header>
-  <h1><i></i>I build interfaces,<br>refactor legacy,<br>ship what lasts.</h1>
+  <svg viewBox="0 0 155 100" fill="currentColor"><path d="M0 0H21L45 36C51 14 70 0 95.5 0H102L89.25 17C72.5 20.4 60.5 33.5 60.5 50.25C60.5 69.1 75 82.5 94.5 82.5H131L117.875 100H94.5C67 100 46.5 82.6 42.5 59.5ZM72 62.25C81 50 73.5 28.7 110 13C119.5 8.913 126 9.5 133 0H155C144 16.5 137.15 19.9 116 29C93 38.896 98 56 87 72C77 72 73 68.75 72 62.25Z"/></svg>
+  <p class="name">廖宥驄<br><i></i>Evan Liao</p>
+  <p class="role">Frontend<br>Engineer</p>
   <img src="avatar.png" alt="">
   <script>
     // The hero's guides, measured from the loaded font as HeroHeadline.tsx does.
+    // They run behind the portrait, on the last line of the name and the role.
     document.fonts.ready.then(() => {
-      const h1 = document.querySelector('h1');
-      const size = parseFloat(getComputedStyle(h1).fontSize);
+      const name = document.querySelector('.name');
+      const size = parseFloat(getComputedStyle(name).fontSize);
       const ctx = document.createElement('canvas').getContext('2d');
       ctx.font = `${size}px 'Hedvig Letters Serif'`;
       const m = (s, k) => Math.max(...[...s].map((c) => ctx.measureText(c)[k]));
-      const base = h1.querySelector('i').getBoundingClientRect().bottom;
+      const base = name.querySelector('i').getBoundingClientRect().bottom;
       const up = 'actualBoundingBoxAscent';
-      for (const y of [m('dhkl', up), m('HEI', up), m('xvz', up), 0, -m('pq', 'actualBoundingBoxDescent')]) {
+      for (const y of [m('HEI', up), m('xvz', up), 0]) {
         const g = document.createElement('div');
         g.className = 'guide';
         g.style.top = `${base - y}px`;

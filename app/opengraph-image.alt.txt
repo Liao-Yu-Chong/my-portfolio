@@ -1,1 +1,1 @@
-深色背景上的首頁大標「I build interfaces, refactor legacy, ship what lasts.」，旁邊是廖宥驄 Evan Liao 的插畫頭像。
+廖宥驄 Evan Liao 的插畫頭像，頭上頂著一罐飲料。左邊是 YC 標誌和名字，右邊寫著 Frontend Engineer。
