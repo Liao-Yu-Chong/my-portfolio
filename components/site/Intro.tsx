@@ -5,8 +5,8 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 /** How long each stop holds still, and how long the drive to the next one
     takes, in svh of scrolling. globals.css sizes the route from the same two
     numbers, so the timing and the height can't drift apart. */
-const HOLD = 45;
-const DRIVE = 75;
+const HOLD = 25;
+const DRIVE = 40;
 
 /** Rows of the dotted ground, nearest first; enough to reach the horizon. */
 const GROUND_ROWS = 20;
