@@ -9,8 +9,8 @@ import { Footer } from '@/components/site/Footer';
 import { RevealObserver } from '@/components/ui/Reveal';
 
 /**
- * Hallmark draw f9a281, Feature Stack: the hero, then where it is (Right
- * now), the work with one project opened as a case, how it gets made (the AI
+ * Hallmark draw f9a281, Feature Stack: the hero, then the work
+ * straight away, the road so far (career), how it gets made (the AI
  * workflow), what I use (the stack), and the letter (contact) with its close.
  */
 export default function Page() {
@@ -21,8 +21,8 @@ export default function Page() {
           magnifiers don't follow a fragment jump to a non-focusable target). */}
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Intro />
         <Projects />
+        <Intro />
         <Workflow />
         <Skills />
         <Contact />

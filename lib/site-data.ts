@@ -128,7 +128,7 @@ export const workflow = {
     after: '2 到 3 秒',
     facts: [
       { term: '原因', text: '後端把每張單逐筆查完，才在記憶體裡篩選和分頁。' },
-      { term: '做法', text: '先在資料庫排除看不到的單，其餘改成批次讀取。前端也不再等簽名圖片載入。' },
+      { term: '做法', text: '我先在資料庫排除看不到的單，其餘改成批次讀取。前端也不再等簽名圖片載入。前後端都由我完成。' },
       { term: '確認', text: '新舊兩版同時執行，60 組查詢的回應完全相同。' },
     ],
     note: '開發環境實測。簽核單據較多的帳號，查詢時間會更長。',
@@ -158,7 +158,6 @@ export const skillGroups: SkillGroup[] = [
       'Next.js',
       'RxJs',
       'NgRx',
-      'HTML5',
       'CSS3 / SCSS',
       'RWD',
     ],
@@ -167,7 +166,7 @@ export const skillGroups: SkillGroup[] = [
     // TODO: 後端這欄我只填了你履歷上找得到的，有做過別的記得補
     head: ['Backend', 'Tools'],
     caption: '串接與協作',
-    items: ['Node.js', 'RESTful API', 'AJAX', 'JSON', 'Git', 'BitBucket', 'GitHub Actions'],
+    items: ['Node.js', 'RESTful API', 'Git', 'BitBucket', 'GitHub Actions'],
   },
   {
     head: ['UI', 'Libraries'],
@@ -220,6 +219,8 @@ export type Project = {
   summary: string;
   /** 點開卡片後的完整說明 */
   description: string;
+  /** 有實測數字的成果，顯示在說明下方。目前和「流程」區的案例共用同一份內容 */
+  result?: typeof workflow.example;
   /**
    * 真實畫面截圖（public/ 底下的路徑）。第一張當卡片封面，點開後可以一張張切換。
    * label 是縮圖下的兩三個字，caption 是大圖下的完整說明。
@@ -246,21 +247,10 @@ export const projects: Project[] = [
     summary: '重新設計簽核流程設定，把重複的表單、表格和篩選收斂成共用元件。',
     description:
       '以 Next.js 與 ShadCn UI 重構企業內部 ERP，把重複的表單、表格與篩選抽成共用元件，篩選列在手機上改成底部抽屜。我重新設計了簽核流程設定，管理者也能看到簽核卡在哪裡、建議怎麼處理。大檔附件改用切片上傳，網路中斷時會自動重試。開發團隊自誠諾開發部門獨立為珊琳後，專案延續進行。',
+    result: workflow.example,
     schematic: 'erp',
     privateNote: '內部系統，不公開原始碼',
     tags: ['Next.js', 'React', 'TypeScript', 'ShadCn UI', 'Tailwind CSS'],
-  },
-  {
-    name: '心一包裝飲用水官網',
-    kind: '商業專案，品牌官網與後台',
-    context: '珊琳有限公司，與後端工程師合作',
-    year: '2026',
-    summary: '從產品、詢價到 AI 客製化預覽，前台和管理後台一起做。',
-    description:
-      '為包裝飲用水品牌改版官網。我主要負責前台和管理後台的介面：訪客可以瀏覽產品、整理詢價清單，也能用 AI 精靈預覽客製化包裝；管理者在後台維護產品、詢價紀錄、帳號與權限。圖片生成的後端串接由同事負責，我做精靈的操作流程，以及生成中、部分成功和失敗時的畫面。',
-    schematic: 'shop',
-    privateNote: '商業專案，不公開原始碼',
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
   },
   {
     name: 'F1 Grid',
@@ -281,6 +271,18 @@ export const projects: Project[] = [
     live: 'https://liao-yu-chong.github.io/F1/',
     github: 'https://github.com/Liao-Yu-Chong/F1',
     tags: ['JavaScript', 'SVG', 'SCSS', 'Jolpica-F1 API'],
+  },
+  {
+    name: '心一包裝飲用水官網',
+    kind: '商業專案，品牌官網與後台',
+    context: '珊琳有限公司，與後端工程師合作',
+    year: '2026',
+    summary: '從產品、詢價到 AI 客製化預覽，前台和管理後台一起做。',
+    description:
+      '為包裝飲用水品牌改版官網。我主要負責前台和管理後台的介面：訪客可以瀏覽產品、整理詢價清單，也能用 AI 精靈預覽客製化包裝；管理者在後台維護產品、詢價紀錄、帳號與權限。圖片生成的後端串接由同事負責，我做精靈的操作流程，以及生成中、部分成功和失敗時的畫面。',
+    schematic: 'shop',
+    privateNote: '商業專案，不公開原始碼',
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
   },
   {
     name: '高雄港起跑挑戰',
@@ -348,8 +350,8 @@ export const contact = {
 
 /** 照頁面上的順序排；導覽列會標出目前讀到哪一段 */
 export const navSections = [
-  { id: 'intro', label: '關於' },
   { id: 'work', label: '作品' },
+  { id: 'intro', label: '關於' },
   { id: 'workflow', label: '流程' },
   { id: 'stack', label: '技術' },
   { id: 'contact', label: '聯絡' },

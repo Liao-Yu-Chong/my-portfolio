@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import type { Project } from '@/lib/site-data';
 import { asset } from '@/lib/asset';
 import { ButtonLink } from '@/components/ui/Cta';
+import { CaseResult } from '@/components/site/CaseResult';
 import { Schematic } from '@/components/site/Schematic';
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CloseIcon, GitHubIcon } from '@/components/ui/Icons';
 
@@ -168,6 +169,14 @@ export function ProjectDialog({ projects, index, onIndex, onClose }: Props) {
               <h1 id="project-dialog-title">{p.name}</h1>
               <p className="project-dialog__context label">{p.context}</p>
               <p className="project-dialog__desc">{p.description}</p>
+              {p.result ? (
+                <section className="project-dialog__result" aria-labelledby="project-dialog-result">
+                  <h2 id="project-dialog-result" className="label">
+                    {p.result.name}
+                  </h2>
+                  <CaseResult data={p.result} />
+                </section>
+              ) : null}
               <ul className="tags" aria-label="使用技術">
                 {p.tags.map((t) => (
                   <li key={t}>{t}</li>

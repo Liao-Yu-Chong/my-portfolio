@@ -1,7 +1,8 @@
 :root { --pointer-accent: var(--color-accent); }
 :where(.contacts a, .gallery__thumbs button) { position: relative; }
 
-:is(.btn, .specimen, .gallery__thumbs button, .project-dialog) > .pointer-light {
+/* Not the dialog: it scrolls, so 1px past its edge would add scrollbars. */
+:is(.btn, .gallery__thumbs button) > .pointer-light {
   inset: -1px;
 }
 

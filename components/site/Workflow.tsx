@@ -1,4 +1,5 @@
 import { workflow } from '@/lib/site-data';
+import { CaseResult } from '@/components/site/CaseResult';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 
 /**
@@ -27,19 +28,7 @@ export function Workflow() {
             <h3 id="workflow-case-title" className="label">
               {example.name}
             </h3>
-            <p className="workflow__result">
-              {example.before}
-              <span className="workflow__after">{example.after}</span>
-            </p>
-            <dl className="workflow__facts">
-              {example.facts.map((f) => (
-                <div key={f.term}>
-                  <dt className="label">{f.term}</dt>
-                  <dd>{f.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="workflow__note label">{example.note}</p>
+            <CaseResult data={example} />
           </article>
         </div>
       </div>

@@ -1639,6 +1639,16 @@ html:not(.js) .reel__bar {
   color: var(--color-ink-2);
 }
 
+.project-dialog__result {
+  margin-block: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-ink);
+}
+
+.project-dialog__result h2 {
+  font-family: var(--font-body);
+}
+
 .project-dialog__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1913,190 +1923,53 @@ html:not(.js) .reel__bar {
 }
 
 /* ------------------------------------------------------------------ */
-/* Stack: three specimen cards that switch one board                   */
+/* Stack: three groups side by side, each a ruled list                 */
 /* ------------------------------------------------------------------ */
 
 .stack {
-  align-items: start;
+  row-gap: var(--space-xl);
 }
 
-.board {
-  grid-column: 1 / span 7;
-  min-height: 420px;
-  padding: var(--space-xl);
-  border-radius: var(--radius-card);
-  background: var(--color-paper-hi);
-  box-shadow: var(--shadow-sheet);
-  --l: 12px;
-  --o: 12px;
+.stack__group {
+  grid-column: span 3;
 }
 
-.board__caption {
-  margin-bottom: var(--space-lg);
+/* The longest group takes half the row and sets its list in two columns. */
+.stack__group:first-child {
+  grid-column: span 6;
 }
 
-.board__items {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.stack__group:first-child .stack__items {
   columns: 2;
-  column-gap: var(--space-xl);
+  column-gap: var(--gap-columns);
 }
 
-.board__items li {
-  break-inside: avoid;
-  padding-block: var(--space-xs);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
+.stack__group h3 {
   font-family: var(--font-display);
   font-size: var(--text-title);
-  letter-spacing: -0.005em;
   line-height: 1.25;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .board [role='tabpanel']:not([hidden]) .board__items li {
-    animation: set-line var(--dur-long) var(--ease-out) calc(var(--i) * 38ms) backwards;
-  }
+.stack__items {
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.specimens {
-  grid-column: 9 / -1;
-  display: grid;
-  gap: var(--space-lg);
+.stack__items li {
+  break-inside: avoid;
+  padding-block: var(--space-xs);
 }
 
-.specimen {
-  position: relative;
-  display: grid;
-  gap: var(--space-2xs);
-  width: 100%;
-  padding: var(--space-lg);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
-  background: transparent;
-  color: var(--color-ink);
-  text-align: start;
-  cursor: pointer;
-  transition:
-    border-color var(--dur-short) var(--ease-out),
-    background-color var(--dur-short) var(--ease-out);
-}
-
-.specimen:hover {
-  background: var(--color-paper-2);
-}
-
-.specimen:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-}
-
-.specimen[aria-selected='true'] {
-  border-color: var(--color-ink);
-  background: var(--color-paper-hi);
-}
-
-.specimen__face {
-  font-family: var(--font-display);
-  font-size: var(--text-title);
-  line-height: 1.2;
-}
-
-.specimens__list {
-  display: grid;
-  gap: var(--space-lg);
-}
-
-.specimen__sample {
-  margin-top: var(--space-xs);
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-/* The rotation's timer: a thin orange rule that fills while the card is
-   current. Only drawn while the rotation runs. */
-.specimen__timer {
-  position: absolute;
-  inset-inline: -1px;
-  bottom: -1px;
-  height: 2px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .specimen__face,
-  .specimen::before {
-    transition: transform var(--dur-long) var(--ease-out);
-  }
-
-  .specimen:is(:hover, :focus-visible)::before {
-    transform: scale(1.025, 1.06);
-  }
-
-  .specimen[aria-selected='true'] .specimen__face {
-    transform: translateX(14px);
-  }
-
-  .specimen__face::before {
-    content: '';
-    position: absolute;
-    left: -14px;
-    top: calc(50% - 3px);
-    width: 6px;
-    height: 6px;
-    background: var(--color-accent);
-    transform: scale(0);
-    transition: transform var(--dur-short) var(--ease-out);
-  }
-
-  .specimen__face {
-    position: relative;
-  }
-
-  .specimen[aria-selected='true'] .specimen__face::before {
-    transform: scale(1);
-  }
-
-  .stack.is-running .specimen[aria-selected='true'] .specimen__timer {
-    animation: timer-fill var(--rotate-ms, 5000ms) linear both;
-  }
-}
-
-@keyframes timer-fill {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.stack__pause {
-  justify-self: start;
-}
-
-html:not(.js) .stack__pause {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stack__pause {
-    display: none;
-  }
-}
-
-@media (width < 60rem) {
-  .board,
-  .specimens {
+@media (width < 48rem) {
+  .stack__group,
+  .stack__group:first-child {
     grid-column: 1 / -1;
   }
 
-  .specimens {
-    order: -1;
-    margin-bottom: var(--space-xl);
-  }
-
-  .board__items {
-    columns: 1;
+  .stack__items {
+    columns: 2;
+    column-gap: var(--gap-columns);
   }
 }
 
@@ -2256,7 +2129,7 @@ html:not(.js) .stack__pause {
 /* ------------------------------------------------------------------ */
 
 /* Backgrounds, gradients and shadows are repainted or dropped: keep the
-   construction lines, the sheets and the current card visible. */
+   construction lines and the sheets visible. */
 @media (forced-colors: active) {
   /* Forced Colors repaints backgrounds, so the 1px lines are redrawn as
      borders, which it keeps (in a system colour). */
@@ -2270,8 +2143,7 @@ html:not(.js) .stack__pause {
   .route__sheet,
   .reel__card,
   .gallery__frame,
-  .workflow__case,
-  .board {
+  .workflow__case {
     border: 1px solid CanvasText;
   }
 
@@ -2279,9 +2151,5 @@ html:not(.js) .stack__pause {
      route on their own. */
   .route__ground {
     display: none;
-  }
-
-  .specimen[aria-selected='true'] {
-    border-width: 3px;
   }
 }
