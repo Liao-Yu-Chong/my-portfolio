@@ -39,6 +39,8 @@ const notoTc = Noto_Sans_TC({
 });
 
 export const metadata: Metadata = {
+  // Shared links need absolute URLs; opengraph-image.png is picked up from app/.
+  metadataBase: new URL('https://liao-yu-chong.github.io'),
   title: '廖宥驄 Evan Liao — Frontend Engineer',
   description:
     '廖宥驄 Evan Liao — 前端工程師。專注於模組化介面、效能優化與清晰的程式架構。Angular / React / Next.js / TypeScript。',

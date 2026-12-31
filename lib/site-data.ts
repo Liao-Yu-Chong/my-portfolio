@@ -23,6 +23,7 @@ export const profile = {
   /**
    * 首頁大標。橘色的字型參考線量的是第一行，所以第一行最好是完整的一句話開頭。
    * 七個英文字以內；寬螢幕會排成兩行，手機會在空白處自然斷行。
+   * 改了這句，分享預覽圖也要重做：見 assets/og.html 開頭的說明。
    */
   headline: 'I build interfaces, refactor legacy, ship what lasts.',
 
