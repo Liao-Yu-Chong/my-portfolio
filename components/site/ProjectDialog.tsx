@@ -155,7 +155,7 @@ export function ProjectDialog({ projects, index, onIndex, onClose }: Props) {
                   <div className="gallery__frame crop">
                     <Schematic kind={p.schematic} />
                   </div>
-                  <figcaption className="gallery__caption">示意圖，不是實際畫面：系統不對外公開，這裡只畫出它是哪一種介面。</figcaption>
+                  <figcaption className="gallery__caption">示意圖，不是實際畫面。商業專案不在這裡展示截圖，只畫出它是哪一種介面。</figcaption>
                 </figure>
               ) : null}
             </div>

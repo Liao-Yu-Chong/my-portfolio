@@ -4,7 +4,7 @@ type Kind = NonNullable<Project['schematic']>;
 
 /**
  * A line drawing standing in for a system that can't be shown: the kind of
- * screen it is (forms and tables, a chat, a sign-off flow), never its real
+ * screen it is (forms and tables, a chat, a sign-off flow, a product site), never its real
  * layout. Ink hairlines on paper, text as grey bars, and one orange mark on
  * the thing the system is about. Wherever it appears it is labelled as a
  * schematic, and it is hidden from assistive technology: the project's text
@@ -22,7 +22,7 @@ export function Schematic({ kind }: { kind: Kind }) {
       <circle cx="20" cy="18" r="2.5" />
       <circle cx="30" cy="18" r="2.5" />
       <circle cx="40" cy="18" r="2.5" />
-      {kind === 'erp' ? <Erp /> : kind === 'chat' ? <Chat /> : <Flow />}
+      {kind === 'erp' ? <Erp /> : kind === 'chat' ? <Chat /> : kind === 'shop' ? <Shop /> : <Flow />}
     </svg>
   );
 }
@@ -92,6 +92,33 @@ function Chat() {
       <rect x="24" y="180" width="272" height="22" rx="2" />
       <line className="s-text" x1="34" y1="191" x2="120" y2="191" />
       <circle className="s-ink" cx="283" cy="191" r="7" />
+    </g>
+  );
+}
+
+/** A product site: a menu whose inquiry button is the orange mark, a banner
+    and a row of bottles, each with its name and size. */
+function Shop() {
+  return (
+    <g>
+      <line className="s-text s-strong" x1="24" y1="43" x2="58" y2="43" />
+      {[150, 178, 206].map((x) => (
+        <line key={x} className="s-text" x1={x} y1="43" x2={x + 16} y2="43" />
+      ))}
+      <rect className="s-accent" x="250" y="36" width="46" height="14" rx="2" />
+      <line className="s-rule" x1="8" y1="58" x2="312" y2="58" />
+      <rect className="s-soft" x="8.5" y="58.5" width="303" height="48" />
+      <line className="s-text s-strong" x1="24" y1="76" x2="126" y2="76" />
+      <line className="s-text" x1="24" y1="89" x2="98" y2="89" />
+      {[24, 95, 166, 237].map((x, i) => (
+        <g key={x}>
+          <rect x={x} y="118" width="59" height="60" rx="2" />
+          <path d={`M${x + 26} 126h7v6l5 6v32h-17v-32l5-6z`} />
+          <path className="s-rule" d={`M${x + 21} 146h17M${x + 21} 158h17`} />
+          <line className="s-text s-strong s-cell" pathLength={1} style={{ animationDelay: `${180 + i * 90}ms` }} x1={x + 2} y1="189" x2={x + 40} y2="189" />
+          <line className="s-text s-cell" pathLength={1} style={{ animationDelay: `${240 + i * 90}ms` }} x1={x + 2} y1="200" x2={x + 26} y2="200" />
+        </g>
+      ))}
     </g>
   );
 }

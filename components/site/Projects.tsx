@@ -12,7 +12,7 @@ export function Projects() {
   return (
     <section id="work" className="section" aria-labelledby="work-title">
       <div className="container">
-        <SectionHeader id="work-title" title="Selected work" lead="一場高雄港起跑挑戰、一本 F1 互動圖鑑，還有三套企業系統。" />
+        <SectionHeader id="work-title" title="Selected work" lead="四個商業專案、一本 F1 互動圖鑑，還有一場高雄港起跑挑戰。" />
       </div>
       <Reel projects={projects} />
     </section>

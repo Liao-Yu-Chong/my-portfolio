@@ -5,7 +5,7 @@ import { navSections, profile } from '@/lib/site-data';
 import { ButtonLink, useEmailLinks } from '@/components/ui/Cta';
 import { ModeToggle } from '@/components/ui/ModeToggle';
 
-/** Matches the 60rem breakpoint in globals.css, where the four links fit inline. */
+/** Matches the 60rem breakpoint in globals.css, where the links fit inline. */
 const WIDE_QUERY = '(width >= 60rem)';
 
 /**

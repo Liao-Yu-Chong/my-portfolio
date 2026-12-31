@@ -27,7 +27,7 @@ export const profile = {
   headline: 'I build interfaces, refactor legacy, ship what lasts.',
 
   /** 大標下的一句話（Hallmark：十二個字左右，從自我介紹濃縮）。 */
-  summary: '高雄的前端工程師，正在用 Next.js 重構企業 ERP。',
+  summary: '高雄的前端工程師，用 Next.js 重構企業 ERP，以 AI 協作開發。',
 
   /** 目前是否接案／找機會 —— 設 false 會拿掉 hero 上這行字 */
   available: true,
@@ -64,7 +64,7 @@ export const route = {
       short: '2022',
       where: '哈瑪星科技',
       line: 'ERP／BPM 簽核流程系統',
-      text: '前端職涯的起點。用 Angular 與 PrimeNG 做 ERP 與 BPM 簽核流程，在 RxJs 與 NgRx 裡學會狀態管理，打下模組化開發與版本控制的基礎。',
+      text: '前端職涯的起點。用 Angular 做 ERP 與 BPM 簽核流程，打下狀態管理和模組化開發的基礎。',
       tags: ['Angular', 'RxJs', 'NgRx', 'PrimeNG'],
     },
     {
@@ -72,7 +72,7 @@ export const route = {
       short: '2024',
       where: '席恩資訊',
       line: 'AI 產文與客服機器人',
-      text: '用 Angular 串接後端 API，做出即時互動的對話介面與管理後台，處理串流回應與長列表效能。',
+      text: '用 Angular 做 AI 對話介面和管理後台，處理串流回應與長列表效能。',
       tags: ['Angular', 'TypeScript', 'RxJs'],
     },
     {
@@ -80,7 +80,7 @@ export const route = {
       short: '2025',
       where: '珊琳有限公司',
       line: '企業 ERP 重構',
-      text: '從 Angular 走到 React 生態：用 Next.js 與 ShadCn UI 重構企業內部 ERP，把長年堆疊的表單與流程，收斂成可重用的元件與一致的介面規範。',
+      text: '從 Angular 走到 React 生態：用 Next.js 重構企業內部 ERP，把長年堆疊的表單與流程收斂成共用元件。2026 年也做了心一官網的前台與後台介面，並把 AI 協作納入開發流程。',
       tags: ['Next.js', 'React', 'TypeScript', 'ShadCn UI'],
     },
     {
@@ -91,6 +91,48 @@ export const route = {
       text: '在職中，同時對新機會與小型接案保持開放。人在高雄，也可以遠端。想聊聊就寫信給我，或直接約個時間。',
     },
   ] satisfies RouteStop[],
+};
+
+/* ------------------------------------------------------------------ */
+/* Workflow（AI 協作）                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * 怎麼用 AI 開發：四個步驟，加一個有結果的案例。
+ * 案例的數字是 2026-12-22 在開發環境量的，改數字前先重量，量測條件要一起寫在 note。
+ */
+export const workflow = {
+  title: 'How I work with AI',
+  lead: '用 Claude Code 和 Codex 開發，範圍、取捨和驗收由我決定。',
+  steps: [
+    {
+      name: '拆解需求',
+      text: '先寫清楚要做什麼、不做什麼，以及怎麼樣才算完成。',
+    },
+    {
+      name: '對齊計畫',
+      text: '一個 AI 寫計畫，另一個挑錯。意見不同就回頭查程式碼，由我定案後才動工。',
+    },
+    {
+      name: '依規範實作',
+      text: '團隊的開發規範寫進 AGENTS.md，例如先用現有的共用元件，不自行推測權限和商務規則。',
+    },
+    {
+      name: '審查與實測',
+      text: '兩個 AI 分開審查改動，再到實際畫面操作，確認結果符合需求。',
+    },
+  ],
+  example: {
+    name: '案例：ERP 簽核列表查詢',
+    before: '原本約 32 秒，現在',
+    after: '2 到 3 秒',
+    facts: [
+      { term: '原因', text: '後端把每張單逐筆查完，才在記憶體裡篩選和分頁。' },
+      { term: '做法', text: '先在資料庫排除看不到的單，其餘改成批次讀取。前端也不再等簽名圖片載入。' },
+      { term: '確認', text: '新舊兩版同時執行，60 組查詢的回應完全相同。' },
+    ],
+    note: '開發環境實測。簽核單據較多的帳號，查詢時間會更長。',
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -186,8 +228,8 @@ export type Project = {
   captures?: { src: string; width: number; height: number; label: string; caption: string }[];
   /** 可直接在作品視窗玩的遊戲，輪播仍使用第一張截圖。 */
   game?: 'harbor-start';
-  /** 沒有截圖時的示意圖：erp 表單與表格、chat 對話介面、flow 簽核流程 */
-  schematic?: 'erp' | 'chat' | 'flow';
+  /** 沒有截圖時的示意圖：erp 表單與表格、chat 對話介面、flow 簽核流程、shop 產品官網 */
+  schematic?: 'erp' | 'chat' | 'flow' | 'shop';
   live?: string;
   github?: string;
   /** 內部系統不能公開時，用這個說明為什麼沒有連結 */
@@ -197,18 +239,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: '高雄港起跑挑戰',
-    kind: '個人專案，互動遊戲',
-    context: 'Personal',
-    year: '2026',
-    summary: '五盞紅燈全熄，立刻起跑。你的反應能快過 200 毫秒嗎？',
+    name: '企業 ERP 重構',
+    kind: '商業專案，內部系統',
+    context: '珊琳有限公司，誠諾 ERP',
+    year: '2025 至今',
+    summary: '重新設計簽核流程設定，把重複的表單、表格和篩選收斂成共用元件。',
     description:
-      '把 F1 Grid 的起跑燈搬到高雄港，用像素畫出 85 大樓和港邊的貨櫃吊車。選好塗裝，按下「開始挑戰」。每回合熄燈時間都不同，等五盞紅燈全熄，再按一次按鈕或空白鍵。提早按就算搶跑。',
-    game: 'harbor-start',
-    captures: [
-      { src: '/work/harbor-start.png', width: 262, height: 180, label: '起跑線', caption: '高雄港起跑線上的賽車與五盞紅燈。' },
-    ],
-    tags: ['React', 'TypeScript', 'Canvas 2D'],
+      '以 Next.js 與 ShadCn UI 重構企業內部 ERP，把重複的表單、表格與篩選抽成共用元件，篩選列在手機上改成底部抽屜。我重新設計了簽核流程設定，管理者也能看到簽核卡在哪裡、建議怎麼處理。大檔附件改用切片上傳，網路中斷時會自動重試。開發團隊自誠諾開發部門獨立為珊琳後，專案延續進行。',
+    schematic: 'erp',
+    privateNote: '內部系統，不公開原始碼',
+    tags: ['Next.js', 'React', 'TypeScript', 'ShadCn UI', 'Tailwind CSS'],
+  },
+  {
+    name: '心一包裝飲用水官網',
+    kind: '商業專案，品牌官網與後台',
+    context: '珊琳有限公司，與後端工程師合作',
+    year: '2026',
+    summary: '從產品、詢價到 AI 客製化預覽，前台和管理後台一起做。',
+    description:
+      '為包裝飲用水品牌改版官網。我主要負責前台和管理後台的介面：訪客可以瀏覽產品、整理詢價清單，也能用 AI 精靈預覽客製化包裝；管理者在後台維護產品、詢價紀錄、帳號與權限。圖片生成的後端串接由同事負責，我做精靈的操作流程，以及生成中、部分成功和失敗時的畫面。',
+    schematic: 'shop',
+    privateNote: '商業專案，不公開原始碼',
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
   },
   {
     name: 'F1 Grid',
@@ -231,16 +283,18 @@ export const projects: Project[] = [
     tags: ['JavaScript', 'SVG', 'SCSS', 'Jolpica-F1 API'],
   },
   {
-    name: '企業 ERP 重構',
-    kind: '商業專案，內部系統',
-    context: '珊琳有限公司，誠諾 ERP',
-    year: '2025 至今',
-    summary: '把長年堆疊的表單與流程，收斂成可重用的元件與一致的介面規範。',
+    name: '高雄港起跑挑戰',
+    kind: '個人專案，互動遊戲',
+    context: 'Personal',
+    year: '2026',
+    summary: '五盞紅燈全熄，立刻起跑。你的反應能快過 200 毫秒嗎？',
     description:
-      '以 Next.js 與 ShadCn UI 重構企業內部 ERP。把重複的表單、表格與流程抽成可重用元件，建立一致的介面規範，讓後續開發不用再從零刻畫面。開發團隊自誠諾開發部門獨立為珊琳後，專案延續進行。',
-    schematic: 'erp',
-    privateNote: '內部系統，不公開原始碼',
-    tags: ['Next.js', 'React', 'TypeScript', 'ShadCn UI', 'Tailwind CSS'],
+      '把 F1 Grid 的起跑燈搬到高雄港，用像素畫出 85 大樓和港邊的貨櫃吊車。選好塗裝，按下「開始挑戰」。每回合熄燈時間都不同，等五盞紅燈全熄，再按一次按鈕或空白鍵。提早按就算搶跑。',
+    game: 'harbor-start',
+    captures: [
+      { src: '/work/harbor-start.png', width: 262, height: 180, label: '起跑線', caption: '高雄港起跑線上的賽車與五盞紅燈。' },
+    ],
+    tags: ['React', 'TypeScript', 'Canvas 2D'],
   },
   {
     name: 'AI 產文與客服機器人',
@@ -296,6 +350,7 @@ export const contact = {
 export const navSections = [
   { id: 'intro', label: '關於' },
   { id: 'work', label: '作品' },
+  { id: 'workflow', label: '流程' },
   { id: 'stack', label: '技術' },
   { id: 'contact', label: '聯絡' },
 ] as const;

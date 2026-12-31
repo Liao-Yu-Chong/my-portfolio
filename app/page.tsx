@@ -2,6 +2,7 @@ import { Nav } from '@/components/site/Nav';
 import { Hero } from '@/components/site/Hero';
 import { Intro } from '@/components/site/Intro';
 import { Projects } from '@/components/site/Projects';
+import { Workflow } from '@/components/site/Workflow';
 import { Skills } from '@/components/site/Skills';
 import { Contact } from '@/components/site/Contact';
 import { Footer } from '@/components/site/Footer';
@@ -9,8 +10,8 @@ import { RevealObserver } from '@/components/ui/Reveal';
 
 /**
  * Hallmark draw f9a281, Feature Stack: the hero, then where it is (Right
- * now), the work with one project opened as a case, what I use (the stack),
- * and the letter (contact) with its close.
+ * now), the work with one project opened as a case, how it gets made (the AI
+ * workflow), what I use (the stack), and the letter (contact) with its close.
  */
 export default function Page() {
   return (
@@ -22,6 +23,7 @@ export default function Page() {
         <Hero />
         <Intro />
         <Projects />
+        <Workflow />
         <Skills />
         <Contact />
       </main>
